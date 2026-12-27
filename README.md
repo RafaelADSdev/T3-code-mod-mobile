@@ -4,7 +4,7 @@
 
 **Mod independente do [T3 Code Mobile](https://github.com/pingdotgg/t3code/tree/3ba10f40a5de3506f5f72996027c193ab01dee78/apps/mobile)**, com interface em português do Brasil e navegação inspirada no OpenCode. Este projeto é mantido pela comunidade e não tem vínculo, aprovação ou suporte da T3 Tools, Inc.
 
-[**Baixar APK para Android ARM64**](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/latest/download/Rafa-Code-arm64-v8a.apk) · [Notas da versão e SHA-256](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/latest)
+[**Baixar Rafa Code 1.1.0 para Android ARM64 · 53,12 MB**](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/download/v1.1.0/Rafa-Code-1.1.0-assinatura-v2.apk) · [Notas da versão e SHA-256](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/latest)
 
 <p>
   <img src="./docs/01-conversas.png" alt="Lista de conversas" width="30%">
@@ -24,24 +24,28 @@ Prévias renderizadas com React Native Web e dados de exemplo. [Ver ajustes](./d
 
 ## Instalação e conexão
 
-1. No Android ARM64, baixe o arquivo `Rafa-Code-arm64-v8a.apk` em **Releases → Assets**. O arquivo “Source code” contém o código do mod.
-2. Abra o APK pelo gerenciador de arquivos. Se o Android pedir, autorize essa origem para a instalação e remova a permissão depois.
-3. Abra **Rafa Code** e entre em **Configurações → Conta T3** com a mesma conta vinculada ao computador. Se a tela de boas-vindas oferecer o login, você já pode entrar por ali.
-4. Abra **Ambientes**, selecione seu computador e escolha um projeto. Toque no lápis para iniciar uma sessão.
+1. Baixe [`Rafa-Code-1.1.0-assinatura-v2.apk`](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/download/v1.1.0/Rafa-Code-1.1.0-assinatura-v2.apk). Essa variante instalou no POCO X7 Pro com HyperOS 4, onde o instalador havia recusado o certificado do primeiro APK.
+2. Abra o APK pelo gerenciador de arquivos. Se o Android pedir, autorize essa origem para a instalação e remova a permissão depois. Mantenha o Play Protect ativado.
+3. Em **Configurações → Conta T3**, digite o e-mail da sua conta T3 e toque em **Continuar**. Se a tela de login aparecer ao abrir o app, use esse mesmo campo. Faça a verificação solicitada pelo Clerk dentro do app.
+4. Em **Ambientes**, escolha o computador e o projeto. Toque no lápis para iniciar uma sessão.
 
-### Se o instalador informar que não encontrou o certificado
+**Usa a conta Google?** Digite o mesmo endereço de e-mail no formulário. O botão do Google tenta retornar para `clerk://dev.rafaelads.rafacode.callback`, endereço que o serviço de autenticação do T3 não autorizou. O login pelo campo de e-mail foi confirmado no POCO X7 Pro.
 
-Na versão 1.1.0, há um [APK de teste com assinatura v2](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/download/v1.1.0/Rafa-Code-1.1.0-assinatura-v2.apk). Ele contém os mesmos arquivos do app e usa o mesmo certificado da versão principal. A diferença é o uso dos esquemas v1 e v2, sem o bloco v3. O resultado em aparelhos que apresentam a falha ainda precisa de confirmação. Mantenha o Play Protect ativado.
-
-Confira o SHA-256 específico dessa variante nas [notas da versão](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/tag/v1.1.0). O arquivo SHA256SUMS.txt da versão 1.1.0 cobre apenas o APK principal.
+O Rafa Code mantém uma sessão separada do aplicativo oficial e pode coexistir com ele. Quem já entrou pelo e-mail pode continuar usando a instalação atual.
 
 ### Usar fora de casa com T3 Connect
 
-A versão 1.1.0 inclui a configuração pública de login e do relay do **T3 Connect**. O computador precisa estar ligado, conectado à internet e com o T3 em execução. No computador, confira **Settings → Sharing & access → T3 Connect**. Se o host exigir aprovação de novos dispositivos, autorize o celular em um dispositivo já vinculado. [Guia do T3 Connect](https://github.com/pingdotgg/t3code/blob/3ba10f40a5de3506f5f72996027c193ab01dee78/docs/user/remote-access.md)
+Deixe o computador ligado, conectado à internet e com o T3 em execução. Confira **Settings → Sharing & access → T3 Connect** no computador. Os dois dispositivos precisam usar a mesma conta. Se o host exigir aprovação, autorize o celular em um dispositivo já vinculado. [Guia do T3 Connect](https://github.com/pingdotgg/t3code/blob/3ba10f40a5de3506f5f72996027c193ab01dee78/docs/user/remote-access.md)
 
-O login usa os serviços do T3 e do Clerk. A disponibilidade dos métodos de autenticação depende do provedor e pode variar no pacote independente. O login de ponta a ponta em Android ainda precisa de validação. Para usar uma conexão direta, adicione um ambiente por QR ou link de pareamento em uma rede que alcance o computador.
+Também é possível adicionar um ambiente por QR ou link de pareamento em uma rede que alcance o computador.
 
-O Rafa Code pode coexistir com o aplicativo oficial. Cada um mantém sua própria sessão. Se você já instalou o Rafa Code 1.0.0, instale a atualização por cima, sem desinstalar.
+### Conferir o download
+
+O APK recomendado usa assinaturas v1 e v2 com o mesmo certificado da distribuição original do mod. Confira o SHA-256 de `Rafa-Code-1.1.0-assinatura-v2.apk` abaixo. O arquivo `SHA256SUMS.txt` na release 1.1.0 corresponde apenas a `Rafa-Code-arm64-v8a.apk`, que usa também o esquema v3.
+
+```text
+ed78ea5eb1aa5efceb96d7ddcf196f778b2872a75b406ab2a75fdf17cfa119d4  Rafa-Code-1.1.0-assinatura-v2.apk
+```
 
 ## Código e compilação
 
@@ -60,7 +64,7 @@ O script lê apenas os identificadores públicos de login e relay do arquivo `.e
 
 A compilação local usa a assinatura de teste gerada pelo Expo. As releases deste repositório são assinadas separadamente. O Android exige a mesma chave para atualizar um pacote instalado, então uma compilação local com outra chave não substitui a release.
 
-### Gerar a variante de teste com assinatura v2
+### Gerar a variante com assinatura v2
 
 O [script de assinatura](./sign-v2.ps1) usa o Build Tools 35.0.0 para assinar e o 37.0.0 para verificar o certificado, os esquemas de assinatura e o alinhamento. Forneça uma cópia local do seu keystore fora do repositório e escolha um arquivo de saída novo. O assinador pede a senha no terminal. Para assinar com sua própria chave, informe a impressão digital SHA-256 do seu certificado como 64 caracteres hexadecimais, sem separadores.
 
