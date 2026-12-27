@@ -1,0 +1,13 @@
+gradle.beforeProject { p ->
+    ['com.android.library','com.android.application'].each { pluginId ->
+      p.pluginManager.withPlugin(pluginId) {
+        p.androidComponents.finalizeDsl { ext ->
+          if(p.name == "app" || ext.externalNativeBuild.cmake.path != null) {
+            ext.externalNativeBuild.cmake.buildStagingDirectory = new File(System.getenv("RAFA_CXX_DIR"), p.name)
+            def limit = ["react-native-reanimated","app","t3tools_mobile-highlights-native"].contains(p.name) ? 240 : 160
+            ext.defaultConfig.externalNativeBuild.cmake.arguments.addAll(["-DCMAKE_OBJECT_PATH_MAX=" + limit, "-DCMAKE_SUPPRESS_REGENERATION=ON"])
+          }
+        }
+      }
+    }
+}

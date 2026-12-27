@@ -1,0 +1,7 @@
+/base/
+*.apk
+*.aab
+*.jks
+*.p12
+*.keystore
+.env*

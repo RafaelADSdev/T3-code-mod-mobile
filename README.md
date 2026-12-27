@@ -1,1 +1,55 @@
-# T3-code-mod-mobile
+<img src="./icon.svg" width="76" alt="Ícone do Rafa Code">
+
+# Rafa Code para Android
+
+**Mod independente do [T3 Code Mobile](https://github.com/pingdotgg/t3code/tree/3ba10f40a5de3506f5f72996027c193ab01dee78/apps/mobile)**, com interface em português do Brasil e navegação inspirada no OpenCode. Este projeto é mantido pela comunidade e não tem vínculo, aprovação ou suporte da T3 Tools, Inc.
+
+[**Baixar APK para Android ARM64**](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/latest/download/Rafa-Code-arm64-v8a.apk) · [Notas da versão e SHA-256](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/latest)
+
+<p>
+  <img src="./docs/01-conversas.png" alt="Lista de conversas" width="30%">
+  <img src="./docs/10-menu-escuro.png" alt="Menu lateral em modo escuro" width="30%">
+  <img src="./docs/02-nova-sessao.png" alt="Seleção de projeto" width="30%">
+</p>
+
+Prévias renderizadas com React Native Web e dados de exemplo. [Ver ajustes](./docs/08-ajustes-escuro.png) · [Ver uso](./docs/05-uso.png)
+
+## O que muda no celular
+
+- A lista mostra ícones dos projetos, títulos em até duas linhas, horários e provedores.
+- Uma barra inferior reúne os atalhos de navegação. O lápis à direita inicia uma conversa.
+- O menu lateral permite abrir outras conversas sem sair do rascunho.
+- A nova sessão oferece atalhos para os projetos. O seletor de ambiente aparece quando há várias opções ou a conexão está offline.
+- As telas de uso e ajustes seguem a mesma paleta nos temas claro e escuro.
+
+## Instalação e conexão
+
+1. No Android ARM64, baixe o arquivo `Rafa-Code-arm64-v8a.apk` em **Releases → Assets**. O arquivo “Source code” contém o código do mod.
+2. Abra o APK pelo gerenciador de arquivos. Se o Android pedir, autorize essa origem para a instalação e remova a permissão depois.
+3. Abra **Rafa Code**. Em **Configurações → Ambientes**, adicione um ambiente usando o QR de pareamento do T3 no computador ou cole um link de pareamento válido.
+4. Escolha um projeto e toque no lápis para iniciar uma sessão.
+
+O pacote `dev.rafaelads.rafacode` pode coexistir com o aplicativo oficial. As contas, conexões e preferências ficam separadas. É preciso parear de novo.
+
+Esta versão usa **conexão direta**. O servidor do computador precisa estar ligado e acessível pelo celular. Fora de casa, use uma conexão privada que já dê acesso ao computador. A distribuição não inclui as configurações do login e do relay em nuvem da T3. Para atualizar, instale uma versão mais recente deste mesmo repositório sobre a anterior.
+
+## Código e compilação
+
+O código do aplicativo fica em [apps/mobile/src](./overlay/apps/mobile/src), com os [módulos nativos](./overlay/apps/mobile/modules), [plugins](./overlay/apps/mobile/plugins) e [ajustes do cliente compartilhado](./overlay/packages/client-runtime). A pasta `overlay` mantém os caminhos do monorepo. Bibliotecas pré-compiladas, recursos e os demais pacotes compartilhados vêm da base original. [prepare.mjs](./prepare.mjs) baixa a revisão [3ba10f40](https://github.com/pingdotgg/t3code/commit/3ba10f40a5de3506f5f72996027c193ab01dee78) do monorepo e aplica os arquivos do mod. Assim é possível conferir cada mudança com `git diff` na cópia preparada.
+
+No Windows, use Git, Node.js 26.15.1, pnpm 12.26.0, JDK do Android Studio e Android SDK com plataforma 37, Build Tools 37.0.0, NDK 27.1.12297006 e CMake 3.22.1. Configure `JAVA_HOME` e `ANDROID_HOME`. Escolha uma pasta nova e curta, em uma unidade com espaço livre e permissão de escrita.
+
+```powershell
+git clone https://github.com/RafaelADSdev/T3-code-mod-mobile.git
+Set-Location T3-code-mod-mobile
+node prepare.mjs D:\rc
+.\build.ps1 -Source D:\rc
+```
+
+O script usa a variante `preview`, gera o projeto Android pelo Expo e executa `assembleRelease` para ARM64. [windows.gradle](./windows.gradle) encurta os caminhos temporários do CMake. O resultado fica em `D:\rc\apps\mobile\android\app\build\outputs\apk\release\app-release.apk`.
+
+A compilação local usa a assinatura de teste gerada pelo Expo. As releases deste repositório são assinadas separadamente. O Android exige a mesma chave para atualizar um pacote instalado, então uma compilação local com outra chave não substitui a release.
+
+## Créditos e licença
+
+O código do projeto de origem é distribuído sob a [licença MIT](./LICENSE), copyright © 2026 T3 Tools Inc. As marcas pertencem aos respectivos titulares. Consulte a [política de marca do projeto original](https://github.com/pingdotgg/t3code/blob/3ba10f40a5de3506f5f72996027c193ab01dee78/TRADEMARK.md).
