@@ -29,6 +29,12 @@ Prévias renderizadas com React Native Web e dados de exemplo. [Ver ajustes](./d
 3. Abra **Rafa Code** e entre em **Configurações → Conta T3** com a mesma conta vinculada ao computador. Se a tela de boas-vindas oferecer o login, você já pode entrar por ali.
 4. Abra **Ambientes**, selecione seu computador e escolha um projeto. Toque no lápis para iniciar uma sessão.
 
+### Se o instalador informar que não encontrou o certificado
+
+Na versão 1.1.0, há um [APK de teste com assinatura v2](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/download/v1.1.0/Rafa-Code-1.1.0-assinatura-v2.apk). Ele contém os mesmos arquivos do app e usa o mesmo certificado da versão principal. A diferença é o uso dos esquemas v1 e v2, sem o bloco v3. O resultado em aparelhos que apresentam a falha ainda precisa de confirmação. Mantenha o Play Protect ativado.
+
+Confira o SHA-256 específico dessa variante nas [notas da versão](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/tag/v1.1.0). O arquivo SHA256SUMS.txt da versão 1.1.0 cobre apenas o APK principal.
+
 ### Usar fora de casa com T3 Connect
 
 A versão 1.1.0 inclui a configuração pública de login e do relay do **T3 Connect**. O computador precisa estar ligado, conectado à internet e com o T3 em execução. No computador, confira **Settings → Sharing & access → T3 Connect**. Se o host exigir aprovação de novos dispositivos, autorize o celular em um dispositivo já vinculado. [Guia do T3 Connect](https://github.com/pingdotgg/t3code/blob/3ba10f40a5de3506f5f72996027c193ab01dee78/docs/user/remote-access.md)
@@ -53,6 +59,16 @@ node prepare.mjs D:\rc
 O script lê apenas os identificadores públicos de login e relay do arquivo `.env.example` da revisão original. Não é preciso incluir credenciais pessoais. Ele usa a variante `preview`, gera o projeto Android pelo Expo e executa `assembleRelease` para ARM64. [windows.gradle](./windows.gradle) encurta os caminhos temporários do CMake. O resultado fica em `D:\rc\apps\mobile\android\app\build\outputs\apk\release\app-release.apk`.
 
 A compilação local usa a assinatura de teste gerada pelo Expo. As releases deste repositório são assinadas separadamente. O Android exige a mesma chave para atualizar um pacote instalado, então uma compilação local com outra chave não substitui a release.
+
+### Gerar a variante de teste com assinatura v2
+
+O [script de assinatura](./sign-v2.ps1) usa o Build Tools 35.0.0 para assinar e o 37.0.0 para verificar o certificado, os esquemas de assinatura e o alinhamento. Forneça uma cópia local do seu keystore fora do repositório e escolha um arquivo de saída novo. O assinador pede a senha no terminal. Para assinar com sua própria chave, informe a impressão digital SHA-256 do seu certificado como 64 caracteres hexadecimais, sem separadores.
+
+```powershell
+.\sign-v2.ps1 -InputApk D:\rc\apps\mobile\android\app\build\outputs\apk\release\app-release.apk -OutputApk .\teste-v2.apk -KeyStore $caminhoDaChave -KeyAlias $aliasDaChave -CertificateSha256 $sha256DoCertificado
+```
+
+O padrão do script é conferir o certificado público usado nesta release. A chave privada da release fica fora do repositório.
 
 ## Créditos e licença
 
