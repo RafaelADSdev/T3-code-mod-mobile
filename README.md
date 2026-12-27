@@ -4,7 +4,7 @@
 
 **Mod independente do [T3 Code Mobile](https://github.com/pingdotgg/t3code/tree/3ba10f40a5de3506f5f72996027c193ab01dee78/apps/mobile)**, com interface em português do Brasil e navegação inspirada no OpenCode. Este projeto é mantido pela comunidade e não tem vínculo, aprovação ou suporte da T3 Tools, Inc.
 
-[**Baixar Rafa Code 1.1.0 para Android ARM64 · 53,12 MB**](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/download/v1.1.0/Rafa-Code-1.1.0-assinatura-v2.apk) · [Notas da versão e SHA-256](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/latest)
+[**Baixar Rafa Code 1.2.0 para Android ARM64 · 53,12 MB**](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/download/v1.2.0/Rafa-Code-1.2.0-arm64-v8a.apk) · [Notas da versão e SHA-256](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/latest)
 
 <p>
   <img src="./docs/01-conversas.png" alt="Lista de conversas" width="30%">
@@ -12,9 +12,17 @@
   <img src="./docs/02-nova-sessao.png" alt="Seleção de projeto" width="30%">
 </p>
 
-Prévias renderizadas com React Native Web e dados de exemplo. [Ver ajustes](./docs/08-ajustes-escuro.png) · [Ver uso](./docs/05-uso.png)
+Prévias da interface anterior, renderizadas com React Native Web e dados de exemplo. [Ver ajustes](./docs/08-ajustes-escuro.png) · [Ver uso](./docs/05-uso.png)
 
-## O que muda no celular
+## Novidades da versão 1.2.0
+
+- Quando o agente começa um trabalho, a conversa desce para **Em andamento** com um indicador azul e o tempo de execução. Ela volta para a lista principal quando o agente termina ou precisa da sua resposta. Conversas fixadas e grupos mantêm suas posições.
+- Em listas curtas, **Em andamento**, **Adiadas** e **Concluídas** ficam na parte inferior, acima dos controles. Conforme a lista cresce, o espaço entre as seções diminui até desaparecer.
+- A seção **Em andamento** abre por padrão no Android. Toque no título para recolher ou reabrir. O aplicativo lembra sua escolha.
+- As setas acompanham a abertura das seções, dos grupos e das pastas. O botão **Nova sessão** responde ao toque, e as animações respeitam a opção de reduzir movimento do sistema.
+- A rolagem reaproveita temporizadores e a lista mantém os mesmos observadores de tamanho entre atualizações. O indicador de execução pausa quando a tela fica inativa.
+
+## Interface e navegação
 
 - A lista mostra ícones dos projetos, títulos em até duas linhas, horários e provedores.
 - Uma barra inferior reúne os atalhos de navegação. O lápis à direita inicia uma conversa.
@@ -24,14 +32,14 @@ Prévias renderizadas com React Native Web e dados de exemplo. [Ver ajustes](./d
 
 ## Instalação e conexão
 
-1. Baixe [`Rafa-Code-1.1.0-assinatura-v2.apk`](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/download/v1.1.0/Rafa-Code-1.1.0-assinatura-v2.apk). Essa variante instalou no POCO X7 Pro com HyperOS 4, onde o instalador havia recusado o certificado do primeiro APK.
+1. Baixe [`Rafa-Code-1.2.0-arm64-v8a.apk`](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/download/v1.2.0/Rafa-Code-1.2.0-arm64-v8a.apk). Se já usa o Rafa Code 1.1.0 com assinatura v2, instale por cima para manter a sessão e os ajustes. Você pode manter o T3 Code oficial instalado.
 2. Abra o APK pelo gerenciador de arquivos. Se o Android pedir, autorize essa origem para a instalação e remova a permissão depois. Mantenha o Play Protect ativado.
 3. Em **Configurações → Conta T3**, digite o e-mail da sua conta T3 e toque em **Continuar**. Se a tela de login aparecer ao abrir o app, use esse mesmo campo. Faça a verificação solicitada pelo Clerk dentro do app.
 4. Em **Ambientes**, escolha o computador e o projeto. Toque no lápis para iniciar uma sessão.
 
 **Usa a conta Google?** Digite o mesmo endereço de e-mail no formulário. O botão do Google tenta retornar para `clerk://dev.rafaelads.rafacode.callback`, endereço que o serviço de autenticação do T3 não autorizou. O login pelo campo de e-mail foi confirmado no POCO X7 Pro.
 
-O Rafa Code mantém uma sessão separada do aplicativo oficial e pode coexistir com ele. Quem já entrou pelo e-mail pode continuar usando a instalação atual.
+O Rafa Code mantém uma sessão separada do aplicativo oficial. Se a atualização mantiver a conta conectada, não é preciso entrar de novo.
 
 ### Usar fora de casa com T3 Connect
 
@@ -41,10 +49,10 @@ Também é possível adicionar um ambiente por QR ou link de pareamento em uma r
 
 ### Conferir o download
 
-O APK recomendado usa assinaturas v1 e v2 com o mesmo certificado da distribuição original do mod. Confira o SHA-256 de `Rafa-Code-1.1.0-assinatura-v2.apk` abaixo. O arquivo `SHA256SUMS.txt` na release 1.1.0 corresponde apenas a `Rafa-Code-arm64-v8a.apk`, que usa também o esquema v3.
+O APK tem assinaturas v1 e v2 com o mesmo certificado do Rafa Code 1.1.0. A [release 1.2.0](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/tag/v1.2.0) inclui o APK e o arquivo [SHA256SUMS.txt](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/download/v1.2.0/SHA256SUMS.txt) para conferir o download.
 
 ```text
-ed78ea5eb1aa5efceb96d7ddcf196f778b2872a75b406ab2a75fdf17cfa119d4  Rafa-Code-1.1.0-assinatura-v2.apk
+58e85d370c018835792a3320922309c4dfa94d9167f953b897bd2177919f6a0a  Rafa-Code-1.2.0-arm64-v8a.apk
 ```
 
 ## Código e compilação

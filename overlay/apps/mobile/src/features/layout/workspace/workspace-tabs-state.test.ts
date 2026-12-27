@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vite-plus/test";
 import { act, createElement, useContext, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { SafeAreaInsetsContext } from "react-native-safe-area-context";
+import { FabScrollContext } from "../../home/FabScrollContext";
 import { AndroidHomeFabLayout } from "../../home/AndroidHomeFab.android";
 import { WorkspaceRootScreen } from "./WorkspaceRootScreen.android";
 import { WorkspaceTabsContext } from "./WorkspaceTabsContext";
@@ -63,6 +64,7 @@ const mocks = vi.hoisted(() => ({
     readonly className?: string;
     readonly style: Record<string, unknown>;
   }>,
+  pressScales: [] as number[],
   renderedPressables: [] as Array<{
     readonly accessibilityLabel?: string;
     readonly style: Record<string, unknown>;
@@ -129,6 +131,8 @@ vi.mock("react-native", () => ({
   Pressable: (props: {
     readonly accessibilityLabel?: string;
     readonly onPress?: () => void;
+    readonly onPressIn?: () => void;
+    readonly onPressOut?: () => void;
     readonly style?: unknown;
     readonly children?: ReactNode;
   }) => {
@@ -138,7 +142,12 @@ vi.mock("react-native", () => ({
     });
     return createElement(
       "button",
-      { onClick: props.onPress, "aria-label": props.accessibilityLabel },
+      {
+        onClick: props.onPress,
+        onMouseDown: props.onPressIn,
+        onMouseUp: props.onPressOut,
+        "aria-label": props.accessibilityLabel,
+      },
       props.children,
     );
   },
@@ -155,6 +164,19 @@ vi.mock("react-native", () => ({
     });
     return createElement("div", null, props.children);
   },
+}));
+// The real worklet host is native. Keep its visual style separate from
+// the Pressable so the test can exercise the existing Android touch target.
+vi.mock("react-native-reanimated", async () => ({
+  default: { View: (await import("react-native")).View },
+  Easing: { cubic: (t: number) => t, out: (curve: unknown) => curve },
+  ReduceMotion: { System: "system" },
+  useAnimatedStyle: (read: () => unknown) => read(),
+  useSharedValue: (value: number) => ({
+    value,
+    set: (next: number) => mocks.pressScales.push(next),
+  }),
+  withTiming: (target: number) => target,
 }));
 vi.mock("react-native-safe-area-context", async () => {
   const { createContext, useContext } = await import("react");
@@ -235,6 +257,7 @@ function setup(split: boolean, floating: boolean, state = selected("usage")) {
   mocks.backListeners.clear();
   mocks.renderedViews.length = 0;
   mocks.renderedPressables.length = 0;
+  mocks.pressScales.length = 0;
   const nodeRequire = NodeModule.createRequire(import.meta.url);
   const previousXmlExtension = nodeRequire.extensions[".xml"];
   nodeRequire.extensions[".xml"] = (module) => {
@@ -274,6 +297,38 @@ it("Back from the Pulls tab returns to Threads instead of leaving the app", asyn
   expect(opened).toEqual(["threads"]);
 });
 
+it("animates the Material compose button while keeping one touch action and its scroll handler", async () => {
+  using _actEnvironment = setup(false, false, selected("threads"));
+  const container = document.createElement("div");
+  const root = createRoot(container);
+  using _root = { [Symbol.dispose]: () => act(() => root.unmount()) };
+  const onStartNewTask = vi.fn();
+  let hasScrollHandler = false;
+  function Content() {
+    hasScrollHandler = useContext(FabScrollContext) !== undefined;
+    return null;
+  }
+  await act(async () =>
+    root.render(
+      createElement(
+        AndroidHomeFabLayout,
+        { paneWidth: 360, onStartNewTask },
+        createElement(Content),
+      ),
+    ),
+  );
+  expect(hasScrollHandler).toBe(true);
+  const button = container.querySelector("button")!;
+  expect(button.getAttribute("aria-label")).toBe("New thread");
+  await act(async () => {
+    button.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+    button.dispatchEvent(new MouseEvent("mouseup", { bubbles: true }));
+    button.click();
+  });
+  expect(mocks.pressScales).toEqual([0.96, 1]);
+  expect(onStartNewTask).toHaveBeenCalledOnce();
+});
+
 it("reserves the phone navigation row once and starts a new thread from its labelled action", async () => {
   using _actEnvironment = setup(false, true);
   const container = document.createElement("div");
@@ -283,6 +338,7 @@ it("reserves the phone navigation row once and starts a new thread from its labe
   let bottomInset: number | undefined;
   function Content() {
     bottomInset = useContext(SafeAreaInsetsContext)?.bottom;
+    expect(useContext(FabScrollContext)).toBeUndefined();
     return null;
   }
   await act(async () =>

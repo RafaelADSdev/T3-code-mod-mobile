@@ -102,6 +102,7 @@ import {
   ThreadListPendingRow,
   ThreadListRow,
   ThreadListSettledShelfHeader,
+  ThreadListShelfSpacer,
   ThreadListShowMoreRow,
   ThreadListSnoozedShelfHeader,
   ThreadListWorkingShelfHeader,
@@ -113,7 +114,6 @@ import { showMoreOlderSettled } from "../../state/olderSettledShelf";
 import { isThreadListRowItem, type ThreadListRowItem } from "./threadList";
 import {
   insertThreadListShelfSpacer,
-  ThreadListShelfSpacer,
   useThreadListShelfAnchor,
   type ThreadListShelfSpacerItem,
 } from "./thread-list-shelf-anchor";
@@ -456,7 +456,10 @@ function ThreadNavigationSidebarPane(props: ThreadNavigationSidebarProps) {
           },
         ]
       : threadListItems;
-  const listItems: readonly SidebarListItem[] = insertThreadListShelfSpacer(baseListItems);
+  const listItems: readonly SidebarListItem[] = useMemo(
+    () => insertThreadListShelfSpacer(baseListItems),
+    [baseListItems],
+  );
   const iosListPaddingBottom = Math.max(noticeClearance, Math.max(insets.bottom, 16) + 16);
   const androidListPaddingBottom = Math.max(
     // The list ends this inset above the bottom the notice measures from.

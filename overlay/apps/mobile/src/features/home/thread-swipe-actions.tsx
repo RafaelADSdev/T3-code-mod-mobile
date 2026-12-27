@@ -50,6 +50,7 @@ import { AppText as Text } from "../../components/ui/AppText";
 import type { MessageResolver } from "../../i18n/messages";
 import { setListScrolling } from "../../lib/list-scroll-activity";
 import { useScaledTextRole } from "../settings/appearance/useScaledTextRole";
+import { createScrollIdleTimer } from "./scroll-idle-timer";
 import { SwipeRowActivationContext, type SwipeRowActivation } from "./swipe-row-activation";
 import { registerThreadDismissal } from "./thread-dismissal";
 
@@ -178,7 +179,7 @@ export function useSwipeableScrollGate(options?: {
   const momentumRef = useRef(false);
   const dragStartYRef = useRef(0);
   const scrollOwnerRef = useRef({});
-  const settleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [settleTimer] = useState(createScrollIdleTimer);
   const externalOnScroll = options?.onScroll;
   const externalOnScrollBeginDrag = options?.onScrollBeginDrag;
 
@@ -188,12 +189,7 @@ export function useSwipeableScrollGate(options?: {
       setGateActive(next);
     }
   }, []);
-  const clearSettle = useCallback(() => {
-    if (settleTimerRef.current !== null) {
-      clearTimeout(settleTimerRef.current);
-      settleTimerRef.current = null;
-    }
-  }, []);
+  const clearSettle = settleTimer.cancel;
   const settleScroll = useCallback(() => {
     clearSettle();
     momentumRef.current = false;
@@ -202,10 +198,9 @@ export function useSwipeableScrollGate(options?: {
   }, [clearSettle, update]);
   const scheduleSettle = useCallback(
     (delayMs: number) => {
-      clearSettle();
-      settleTimerRef.current = setTimeout(settleScroll, delayMs);
+      settleTimer.schedule(settleScroll, delayMs);
     },
-    [clearSettle, settleScroll],
+    [settleTimer, settleScroll],
   );
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- clears the scroll settle timer and active scroll gate on unmount
   useEffect(

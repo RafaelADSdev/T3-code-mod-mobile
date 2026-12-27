@@ -34,6 +34,7 @@ import type { SidebarProjectGroupingMode } from "@t3tools/contracts/settings";
 import { useAtomValue } from "@effect/atom-react";
 import {
   use,
+  useCallback,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -103,6 +104,7 @@ import {
   ThreadListPendingRow,
   ThreadListRow,
   ThreadListSettledShelfHeader,
+  ThreadListShelfSpacer,
   ThreadListShowMoreRow,
   ThreadListSnoozedShelfHeader,
   ThreadListWorkingShelfHeader,
@@ -113,7 +115,6 @@ import type { ThreadPrPresentation } from "../../state/thread-pr-presentation";
 import { isThreadListRowItem, type ThreadListRowItem } from "../threads/threadList";
 import {
   insertThreadListShelfSpacer,
-  ThreadListShelfSpacer,
   useThreadListShelfAnchor,
   type ThreadListShelfSpacerItem,
 } from "../threads/thread-list-shelf-anchor";
@@ -128,6 +129,7 @@ import {
   type HomeProjectSortOrder,
   sortHomeProjectScopes,
 } from "./homeThreadList";
+import { createScrollIdleTimer } from "./scroll-idle-timer";
 import { createSwipeRowActivation } from "./swipe-row-activation";
 import { SwipeableScrollGateProvider, useSwipeableScrollGate } from "./thread-swipe-actions";
 import { FabTopContext, useFabScroll } from "./FabScrollContext";
@@ -362,18 +364,23 @@ export function HomeScreen(props: HomeScreenProps) {
       animated: false,
     });
   });
-  const swipeRowActivation = createSwipeRowActivation();
-  const activateVisibleRows = (rows: ReadonlyArray<HomeListItem>) => {
-    const state = listRef.current?.getState();
-    if (state === undefined || !(state.end >= 0)) return;
-    swipeRowActivation.activate(
-      rows.slice(Math.max(0, state.start - 2), state.end + 3).map((row) => row.key),
-    );
-  };
+  const [swipeRowActivation] = useState(createSwipeRowActivation);
+  const activateVisibleRows = useCallback(
+    (rows?: ReadonlyArray<HomeListItem>) => {
+      const state = listRef.current?.getState();
+      if (state === undefined || !(state.end >= 0)) return;
+      swipeRowActivation.activate(
+        (rows ?? state.data)
+          .slice(Math.max(0, state.start - 2), state.end + 3)
+          .map((row) => row.key),
+      );
+    },
+    [swipeRowActivation],
+  );
   // Status-bar, accessibility and programmatic scrolls bypass the gate; activate visible rows after settling.
-  const activationTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const [activationTimer] = useState(createScrollIdleTimer);
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- clears the row activation timer on unmount
-  useEffect(() => () => clearTimeout(activationTimerRef.current), []);
+  useEffect(() => activationTimer.cancel, [activationTimer]);
   const hasSearchQuery = props.searchQuery.trim().length > 0;
   const handleListScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     onFabScroll?.(event);
@@ -385,11 +392,7 @@ export function HomeScreen(props: HomeScreenProps) {
       );
       if (Platform.OS === "android") scrollAnchor.record(listRef.current?.getState());
     }
-    clearTimeout(activationTimerRef.current);
-    activationTimerRef.current = setTimeout(
-      () => activateVisibleRows(listRef.current?.getState().data ?? []),
-      200,
-    );
+    activationTimer.schedule(activateVisibleRows, 200);
   };
   const trackListTouches = (event: GestureResponderEvent, started: boolean) => {
     const { changedTouches, touches } = event.nativeEvent;
@@ -624,7 +627,10 @@ export function HomeScreen(props: HomeScreenProps) {
     actions: props.bulkActions,
     onBeforeEnterSelection: () => openSwipeableRef.current?.close(),
   });
-  const homeListItems = insertThreadListShelfSpacer(threadListItems);
+  const homeListItems = useMemo(
+    () => insertThreadListShelfSpacer(threadListItems),
+    [threadListItems],
+  );
   const hasAnyThreads =
     props.threads.some((thread) => thread.archivedAt === null) ||
     props.pendingTasks.length > 0 ||

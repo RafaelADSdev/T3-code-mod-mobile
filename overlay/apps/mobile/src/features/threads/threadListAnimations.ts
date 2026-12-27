@@ -1,5 +1,7 @@
-import { LinearTransition, ReduceMotion } from "react-native-reanimated";
+import { Easing, LinearTransition, ReduceMotion } from "react-native-reanimated";
 
-export const THREAD_LIST_ROW_LAYOUT = LinearTransition.duration(180).reduceMotion(
-  ReduceMotion.System,
-);
+// Stable thread keys let LegendList move the same row between sections. It skips
+// layout transitions for recycled cells and while the user is scrolling.
+export const THREAD_LIST_ROW_LAYOUT = LinearTransition.duration(240)
+  .easing(Easing.out(Easing.cubic))
+  .reduceMotion(ReduceMotion.System);

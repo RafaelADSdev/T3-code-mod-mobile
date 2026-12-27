@@ -54,7 +54,7 @@ export function AndroidHomeFabLayout(props: ComponentProps<typeof SharedAndroidH
   const workspace = useWorkspaceTabControls();
   const keyboardVisible = useSoftKeyboardShowing();
   const scrollState = useRef({ anchor: 0, expanded: true });
-  const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+  const onScroll = useCallback((event: NativeSyntheticEvent<NativeScrollEvent>) => {
     const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
     const next = updateFabScroll(
       scrollState.current,
@@ -63,7 +63,7 @@ export function AndroidHomeFabLayout(props: ComponentProps<typeof SharedAndroidH
     );
     if (next.expanded !== scrollState.current.expanded) setExpanded(next.expanded);
     scrollState.current = next;
-  };
+  }, []);
 
   const parentAcquireSuppression = use(FabSuppressionContext);
   const [suppressedCount, setSuppressedCount] = useState(0);
@@ -123,7 +123,7 @@ export function AndroidHomeFabLayout(props: ComponentProps<typeof SharedAndroidH
       onLayout={(event) => setLayoutWidth(event.nativeEvent.layout.width)}
     >
       <WorkspaceTabsContext value={context}>
-        <FabScrollContext value={onScroll}>
+        <FabScrollContext value={showFab && !floatingTabsEnabled ? onScroll : undefined}>
           <FabTopContext value={fabTop}>
             <FabSuppressionContext value={suppressionContext}>
               <SafeAreaInsetsContext value={contentInsets}>{props.children}</SafeAreaInsetsContext>

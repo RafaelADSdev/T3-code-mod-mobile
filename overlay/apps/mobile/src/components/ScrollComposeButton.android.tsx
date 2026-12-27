@@ -10,6 +10,13 @@ import {
 import { useGT } from "gt-react-native";
 import { useState } from "react";
 import { I18nManager, Pressable, View, type StyleProp, type ViewStyle } from "react-native";
+import Animated, {
+  Easing,
+  ReduceMotion,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from "react-native-reanimated";
 import { useAndroidControlSizing } from "./ui/useAndroidControlSizing";
 import { useAppearancePreferences } from "../features/settings/appearance/AppearancePreferencesProvider";
 import { resolveScaledTextRole } from "../lib/appearancePreferences";
@@ -30,6 +37,19 @@ export function ScrollComposeButton(props: {
   const nativeSize = Math.max(56, fabSize);
   const scale = fabSize / nativeSize;
   const nativeIconSize = Math.round(iconSize / scale);
+  const pressScale = useSharedValue(1);
+  const pressStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: scale * pressScale.value }],
+  }));
+  const setPressed = (pressed: boolean) => {
+    pressScale.set(
+      withTiming(pressed ? 0.96 : 1, {
+        duration: pressed ? 85 : 155,
+        easing: Easing.out(Easing.cubic),
+        reduceMotion: ReduceMotion.System,
+      }),
+    );
+  };
   const [buttonWidth, setButtonWidth] = useState(nativeSize);
   const rememberWidth = ({ width }: { width: number }) => {
     setButtonWidth((previous) => Math.max(previous, width));
@@ -40,13 +60,10 @@ export function ScrollComposeButton(props: {
       className={props.className}
       style={[{ left: 20 }, props.style, { height: fabSize }]}
     >
-      <View
+      <Animated.View
         pointerEvents="none"
         importantForAccessibility="no-hide-descendants"
-        style={{
-          transform: [{ scale }],
-          transformOrigin: I18nManager.isRTL ? "top left" : "top right",
-        }}
+        style={[{ transformOrigin: I18nManager.isRTL ? "top left" : "top right" }, pressStyle]}
       >
         <NativeThemeHost
           matchContents={{ vertical: true }}
@@ -87,9 +104,11 @@ export function ScrollComposeButton(props: {
             </ExtendedFloatingActionButton>
           </Box>
         </NativeThemeHost>
-      </View>
+      </Animated.View>
       {/* The visual host is wider than the button; only this target intercepts list touches. */}
       <Pressable
+        onPressIn={() => setPressed(true)}
+        onPressOut={() => setPressed(false)}
         onPress={props.onPress}
         accessibilityRole="button"
         accessibilityLabel={gt`New thread`}

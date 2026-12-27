@@ -16,6 +16,11 @@ import type { PendingNewTask } from "../../state/use-pending-new-tasks";
 
 export type ThreadListRowItem = SharedThreadListRowItem<PendingNewTask>;
 
+/** Show the busy card by default on Android. Explicit choices survive restarts and upgrades. */
+export function isWorkingShelfExpanded(saved: boolean | undefined, platform: string): boolean {
+  return saved ?? platform === "android";
+}
+
 export function isThreadListRowItem(value: { readonly type: string }): value is ThreadListRowItem {
   return (
     value.type === "list-thread" ||

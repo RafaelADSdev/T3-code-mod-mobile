@@ -1,13 +1,5 @@
 import type { LegendListRef } from "@legendapp/list/react-native";
-import {
-  memo,
-  useLayoutEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-  type RefObject,
-} from "react";
-import { Platform, View } from "react-native";
+import { useCallback, useLayoutEffect, useRef, useState, type RefObject } from "react";
 
 export const THREAD_LIST_SHELF_SPACER_KEY = "list-shelf-spacer";
 
@@ -33,7 +25,6 @@ function isShelfHeaderItem(item: { readonly type: string }): boolean {
 export function insertThreadListShelfSpacer<T extends { readonly type: string }>(
   items: ReadonlyArray<T>,
 ): ReadonlyArray<T | ThreadListShelfSpacerItem> {
-  if (Platform.OS === "android") return items;
   const firstShelfIndex = items.findIndex(isShelfHeaderItem);
   if (firstShelfIndex < 0) return items;
   return [...items.slice(0, firstShelfIndex), SHELF_SPACER_ITEM, ...items.slice(firstShelfIndex)];
@@ -137,7 +128,7 @@ export function useThreadListShelfAnchor(input: {
   const { listRef, listMounted, estimatedItemSize, nativeTopInset, paddingBottom, hasShelves } =
     input;
 
-  const sync = () => {
+  const sync = useCallback(() => {
     if (!hasShelves) return;
     syncThreadListShelfAnchor({
       list: listRef.current,
@@ -146,7 +137,7 @@ export function useThreadListShelfAnchor(input: {
       estimatedItemSize,
       nativeTopInset,
     });
-  };
+  }, [hasShelves, listRef, store, estimatedItemSize, nativeTopInset]);
 
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- subscribes to LegendList size changes so the shelf spacer tracks viewport and content height without per-frame scroll work
   useLayoutEffect(() => {
@@ -181,18 +172,3 @@ export function useThreadListShelfAnchor(input: {
 
   return { store, sync };
 }
-
-export const ThreadListShelfSpacer = memo(function ThreadListShelfSpacer(props: {
-  readonly store: ThreadListShelfAnchorStore;
-}) {
-  const height = useSyncExternalStore(props.store.subscribe, props.store.getSnapshot);
-  return (
-    <View
-      accessible={false}
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      pointerEvents="none"
-      style={{ height }}
-    />
-  );
-});

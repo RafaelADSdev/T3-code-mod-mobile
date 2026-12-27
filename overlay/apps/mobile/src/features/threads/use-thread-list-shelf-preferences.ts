@@ -3,9 +3,11 @@ import { toggleThreadGroupCollapse } from "@t3tools/client-runtime/state/thread-
 import type { ThreadListGroupHeading } from "@t3tools/client-runtime/state/thread-list";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useMemo } from "react";
+import { Platform } from "react-native";
 
 import { mobilePreferencesAtom, saveMobilePreferences } from "../../state/preferences";
 import { useAtomCommand } from "../../state/use-atom-command";
+import { isWorkingShelfExpanded } from "./threadList";
 
 export function useThreadListShelfPreferences() {
   const preferencesResult = useAtomValue(mobilePreferencesAtom);
@@ -17,7 +19,8 @@ export function useThreadListShelfPreferences() {
     loaded && preferencesResult.value.threadListSettledShelfExpanded === true;
   const workingShelfEnabled = loaded && preferencesResult.value.workingShelfEnabled !== false;
   const workingShelfExpanded =
-    loaded && preferencesResult.value.threadListWorkingShelfExpanded === true;
+    loaded &&
+    isWorkingShelfExpanded(preferencesResult.value.threadListWorkingShelfExpanded, Platform.OS);
   const boringSidebarEnabled = loaded && preferencesResult.value.boringSidebarEnabled === true;
   const collapsedFolders = loaded
     ? preferencesResult.value.threadListCollapsedProjectFolders
@@ -50,7 +53,10 @@ export function useThreadListShelfPreferences() {
     if (!loaded) return;
     void savePreferences({
       transform: (current) => ({
-        threadListWorkingShelfExpanded: current.threadListWorkingShelfExpanded !== true,
+        threadListWorkingShelfExpanded: !isWorkingShelfExpanded(
+          current.threadListWorkingShelfExpanded,
+          Platform.OS,
+        ),
       }),
     });
   };

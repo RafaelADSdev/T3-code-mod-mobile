@@ -25,6 +25,7 @@ import { appAtomRegistry } from "../../state/atom-registry";
 import { threadArrangementOpenAtom } from "../../state/thread-order";
 import { staleThreadRowEnvironmentIdsAtom, threadEnvironment } from "../../state/threads";
 import { useAtomCommand } from "../../state/use-atom-command";
+import type { ThreadListShelfAnchorStore } from "./thread-list-shelf-anchor";
 import { useVisibleSecondClock } from "./use-visible-second-clock";
 import type { ThreadMoveDestination } from "./threadOrder";
 import type {
@@ -51,7 +52,7 @@ import { canSnooze, type SnoozePreset } from "@t3tools/client-runtime/state/thre
 import { shouldRecedeThreadListRow } from "@t3tools/client-runtime/state/thread-status";
 import { threadChipCopyTarget } from "@t3tools/client-runtime/thread-reference";
 import type { MenuAction } from "@react-native-menu/menu";
-import { StackActions, useNavigation } from "@react-navigation/native";
+import { StackActions, useIsFocused, useNavigation } from "@react-navigation/native";
 import {
   type M,
   mSource,
@@ -66,9 +67,11 @@ import {
 import {
   memo,
   useCallback,
+  useEffect,
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   type ComponentProps,
   type ReactNode,
 } from "react";
@@ -82,6 +85,18 @@ import {
   type GestureResponderEvent,
   type TextLayoutEvent,
 } from "react-native";
+import Animated, {
+  cancelAnimation,
+  Easing,
+  ReduceMotion,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withRepeat,
+  withTiming,
+} from "react-native-reanimated";
+import { useAppActive } from "../../lib/appState";
+import { usePaneRole } from "../../components/ui/Pane";
 import type { SwipeableMethods } from "react-native-gesture-handler/ReanimatedSwipeable";
 
 import type { ThreadListProvider } from "../../state/thread-list-environments";
@@ -272,7 +287,7 @@ const STATUS_ICON_SIZE = Platform.OS === "android" ? (13 * 24) / 20 : 13;
 const WOKE_ICON_SIZE = Platform.OS === "android" ? (13 * 24) / 18 : 13;
 /** A row whose environment is checking in, so its content can be out of date. */
 const SYNC_DIMMED_STYLE = { opacity: 0.76 } as const;
-const FADED_CARD_STYLE = { opacity: Platform.OS === "android" ? 0.9 : 0.55 } as const;
+const FADED_CARD_STYLE = { opacity: Platform.OS === "android" ? 0.76 : 0.55 } as const;
 const DONE_STATUS_LABEL: StatusLabel = {
   label: msg({ context: "thread status, turn finished" })`Done`,
   icon: "checkmark.circle.fill",
@@ -330,6 +345,40 @@ export type ThreadRowStatusValue =
       readonly timerStartedAt: string | null;
     };
 
+// Only mounted busy rows own an animation. Hidden routes and the background
+// keep the static status ring, just as they pause the elapsed-time label.
+function RunningStatusIcon({ children }: { readonly children: ReactNode }) {
+  const focused = useIsFocused();
+  const inSidebar = usePaneRole() === "sidebar";
+  const active = useAppActive();
+  const reducedMotion = useReducedMotion();
+  const animate = active && (focused || inSidebar) && !reducedMotion;
+  const angle = useSharedValue(0);
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- stops the native animation while the row's route or application is hidden
+  useEffect(() => {
+    if (!animate) return;
+    angle.set(
+      withRepeat(
+        withTiming(360, {
+          duration: 2400,
+          easing: Easing.linear,
+          reduceMotion: ReduceMotion.System,
+        }),
+        -1,
+        false,
+      ),
+    );
+    return () => {
+      cancelAnimation(angle);
+      angle.set(0);
+    };
+  }, [animate, angle]);
+  const rotation = useAnimatedStyle(() => ({
+    transform: [{ rotate: `${angle.value}deg` }],
+  }));
+  return <Animated.View style={rotation}>{children}</Animated.View>;
+}
+
 /** A thread row's run status, shared by the thread list and the Thread rows preview. */
 export function ThreadRowStatus(props: {
   readonly environmentId: EnvironmentId;
@@ -370,20 +419,29 @@ export function ThreadRowStatus(props: {
     );
   }
   const { label } = value;
+  const icon = (
+    <SymbolView
+      name={label.icon}
+      size={STATUS_ICON_SIZE}
+      tintColorClassName={
+        selected ? selectedThreadRowColors.iconTintClassName : label.iconTintClassName
+      }
+      type="monochrome"
+      weight="semibold"
+    />
+  );
   return (
-    <View className="flex-row items-center gap-1">
-      <SymbolView
-        name={label.icon}
-        size={STATUS_ICON_SIZE}
-        tintColorClassName={
-          selected ? selectedThreadRowColors.iconTintClassName : label.iconTintClassName
-        }
-        type="monochrome"
-        weight="semibold"
-      />
+    <View className="flex-row items-center gap-1 android:shrink">
+      {Platform.OS === "android" && label.icon === "circle.dashed" ? (
+        <RunningStatusIcon>{icon}</RunningStatusIcon>
+      ) : (
+        icon
+      )}
       <Text
+        numberOfLines={Platform.OS === "android" ? 1 : undefined}
+        ellipsizeMode="middle"
         className={cn(
-          "text-xs font-t3-bold",
+          "text-xs font-t3-bold android:shrink",
           selected ? selectedThreadRowColors.foregroundClassName : label.className,
         )}
       >
@@ -480,6 +538,21 @@ const ThreadListSectionDivider = memo(function ThreadListSectionDivider(props: {
   return <ThreadListSection {...props} />;
 });
 
+export const ThreadListShelfSpacer = memo(function ThreadListShelfSpacer(props: {
+  readonly store: ThreadListShelfAnchorStore;
+}) {
+  const height = useSyncExternalStore(props.store.subscribe, props.store.getSnapshot);
+  return (
+    <View
+      accessible={false}
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      pointerEvents="none"
+      style={{ height }}
+    />
+  );
+});
+
 type ThreadListShelfHeaderProps = {
   readonly count: number;
   readonly disabled?: boolean;
@@ -532,6 +605,31 @@ const SHELF_COPY = {
   },
 } as const;
 
+function ThreadListChevron({
+  expanded,
+  tint,
+}: {
+  readonly expanded: boolean;
+  readonly tint: string;
+}) {
+  const rotation = useAnimatedStyle(() => ({
+    transform: [
+      {
+        rotate: withTiming(expanded ? "0deg" : "-90deg", {
+          duration: 180,
+          easing: Easing.out(Easing.cubic),
+          reduceMotion: ReduceMotion.System,
+        }),
+      },
+    ],
+  }));
+  return (
+    <Animated.View pointerEvents="none" style={rotation}>
+      <SymbolView name="chevron.down" size={12} tintColorClassName={tint} type="monochrome" />
+    </Animated.View>
+  );
+}
+
 function ThreadListShelfHeader(
   props: ThreadListShelfHeaderProps & { readonly kind: keyof typeof SHELF_COPY },
 ) {
@@ -549,7 +647,7 @@ function ThreadListShelfHeader(
         expanded: props.expanded,
       }}
       className={cn(
-        "min-h-8 flex-row items-center gap-2 android:min-h-12 android:border-t android:border-border-subtle",
+        "min-h-8 flex-row items-center gap-2 android:min-h-12",
         sidebarPane ? "px-3" : "px-5",
       )}
       disabled={props.disabled}
@@ -557,7 +655,7 @@ function ThreadListShelfHeader(
       style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
     >
       <Text
-        className={cn("min-w-0 flex-1 text-xs font-t3-medium android:text-base", textToneClassName)}
+        className={cn("min-w-0 flex-1 text-xs font-t3-medium android:text-sm", textToneClassName)}
         numberOfLines={1}
       >
         {m(copy.label)}
@@ -565,14 +663,9 @@ function ThreadListShelfHeader(
       <Text className={cn("shrink-0 text-xs android:text-sm tabular-nums", textToneClassName)}>
         {props.count}
       </Text>
-      <SymbolView
-        name="chevron.down"
-        size={12}
-        tintColorClassName={
-          sidebarPane ? "accent-drawer-foreground-muted" : "accent-foreground-muted"
-        }
-        type="monochrome"
-        style={{ transform: [{ rotate: props.expanded ? "0deg" : "-90deg" }] }}
+      <ThreadListChevron
+        expanded={props.expanded}
+        tint={sidebarPane ? "accent-drawer-foreground-muted" : "accent-foreground-muted"}
       />
     </Pressable>
   );
@@ -687,13 +780,7 @@ const ThreadListProjectFolderHeader = memo(function ThreadListProjectFolderHeade
         onPress={() => props.onToggle(scope.key)}
         style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
       >
-        <SymbolView
-          name="chevron.down"
-          size={12}
-          tintColorClassName={mutedTint}
-          type="monochrome"
-          style={{ transform: [{ rotate: props.collapsed ? "-90deg" : "0deg" }] }}
-        />
+        <ThreadListChevron expanded={!props.collapsed} tint={mutedTint} />
       </Pressable>
     </View>
   );
@@ -992,13 +1079,7 @@ export const ThreadListGroupHeader = memo(function ThreadListGroupHeader(props: 
         >
           {/* As wide as a row's project icon, so the name starts where row titles do. */}
           <View style={{ width: projectIconSize, alignItems: "flex-start" }}>
-            <SymbolView
-              name="chevron.down"
-              size={12}
-              tintColorClassName={mutedTint}
-              type="monochrome"
-              style={{ transform: [{ rotate: heading.collapsed ? "-90deg" : "0deg" }] }}
-            />
+            <ThreadListChevron expanded={!heading.collapsed} tint={mutedTint} />
           </View>
           {heading.group.icon ? <ThreadGroupIcon icon={heading.group.icon} size={18} /> : null}
           <Text
@@ -2382,7 +2463,7 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
     environmentId: thread.environmentId,
     title: thread.title,
     titleClassName: cn(
-      "text-base android:text-lg",
+      "text-base",
       !recede && "font-t3-medium",
       titleColor,
       isRegeneratingTitle && "opacity-55",
@@ -2457,15 +2538,7 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
       selected={selected}
       value={{
         kind: "run",
-        label:
-          Platform.OS === "android" && status === "working" && runningSince
-            ? {
-                ...statusEntry,
-                label: null,
-                className: "text-primary-text",
-                iconTintClassName: "accent-primary-text",
-              }
-            : statusEntry,
+        label: statusEntry,
         timerStartedAt:
           status === "waiting" ? (thread.latestRun?.completedAt ?? null) : runningSince,
       }}
@@ -2979,8 +3052,7 @@ export function useThreadRowMetrics() {
   return {
     titleLineHeight,
     metadataLineHeight: metadataTypography.lineHeight * fontScale,
-    projectIconSize:
-      titleTypography.fontSize * (Platform.OS === "android" ? 1.5 : 1.25) * fontScale,
+    projectIconSize: titleTypography.fontSize * 1.25 * fontScale,
     machineIconSize: metadataTypography.fontSize * fontScale,
     onTitleTextLayout:
       Platform.OS === "android"
@@ -3262,7 +3334,7 @@ export function threadRowItemNode(
       ) : null;
     case "time":
       return content.timeLabel ? (
-        <Text className={cn("text-xs android:text-base tabular-nums", tone.time)}>
+        <Text className={cn("text-xs android:text-sm tabular-nums", tone.time)}>
           {content.timeLabel}
         </Text>
       ) : null;
@@ -3407,7 +3479,7 @@ export function ThreadRowLines(props: {
               )}
               {line === "top" && showsTopTrailing ? (
                 <View
-                  className="ml-auto flex-row items-center gap-1.5"
+                  className="ml-auto flex-row items-center gap-1.5 android:max-w-[55%]"
                   style={{
                     minHeight: isTitleLine ? metrics.titleLineHeight : metrics.metadataLineHeight,
                   }}
