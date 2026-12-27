@@ -1,0 +1,674 @@
+{
+  "rafa-arpoador": {
+    "label": "Arpoador",
+    "source": "rafa",
+    "light": {
+      "canvas": "#f0f8f8",
+      "ink": "#123440",
+      "primary": "#007782",
+      "accent": "#d75331",
+      "success": "#16815c",
+      "warning": "#b57316",
+      "error": "#c83e52",
+      "info": "#2163ab",
+      "keyword": "#7b48b8",
+      "string": "#127364"
+    },
+    "dark": {
+      "canvas": "#071d27",
+      "ink": "#dcf6f7",
+      "primary": "#43dfd1",
+      "accent": "#ff966e",
+      "success": "#89d698",
+      "warning": "#f5bd70",
+      "error": "#fc778c",
+      "info": "#75beff",
+      "keyword": "#c3a0ff",
+      "string": "#9ee2cd"
+    }
+  },
+  "rafa-ipe": {
+    "label": "Ipê",
+    "source": "rafa",
+    "light": {
+      "canvas": "#fdf8ed",
+      "ink": "#322817",
+      "primary": "#915000",
+      "accent": "#127369",
+      "success": "#3b7e55",
+      "warning": "#a65d00",
+      "error": "#b73342",
+      "info": "#17678c",
+      "keyword": "#945285",
+      "string": "#34683c"
+    },
+    "dark": {
+      "canvas": "#15150f",
+      "ink": "#fbf4df",
+      "primary": "#ffd153",
+      "accent": "#a0dccc",
+      "success": "#a9d994",
+      "warning": "#ffc975",
+      "error": "#ff8880",
+      "info": "#8ac9fd",
+      "keyword": "#e8afdf",
+      "string": "#cbdc88"
+    }
+  },
+  "rafa-acai": {
+    "label": "Açaí",
+    "source": "rafa",
+    "light": {
+      "canvas": "#fbf3fc",
+      "ink": "#341f3b",
+      "primary": "#913084",
+      "accent": "#016e69",
+      "success": "#007562",
+      "warning": "#a86118",
+      "error": "#bd2350",
+      "info": "#4664ba",
+      "keyword": "#7a45be",
+      "string": "#146d6b"
+    },
+    "dark": {
+      "canvas": "#1a1021",
+      "ink": "#fbeafa",
+      "primary": "#ef9ce0",
+      "accent": "#62e6d6",
+      "success": "#7cdaba",
+      "warning": "#fec375",
+      "error": "#ff828f",
+      "info": "#92b5ff",
+      "keyword": "#c8a2ff",
+      "string": "#98edcf"
+    }
+  },
+  "rafa-cafe": {
+    "label": "Café",
+    "source": "rafa",
+    "light": {
+      "canvas": "#faf2e7",
+      "ink": "#37261e",
+      "primary": "#89412d",
+      "accent": "#35685d",
+      "success": "#487737",
+      "warning": "#995e0d",
+      "error": "#ae2e3b",
+      "info": "#27677d",
+      "keyword": "#77588d",
+      "string": "#41684b"
+    },
+    "dark": {
+      "canvas": "#211916",
+      "ink": "#f4e3d2",
+      "primary": "#ecab7f",
+      "accent": "#b3c597",
+      "success": "#acd490",
+      "warning": "#f6cf77",
+      "error": "#ff8a84",
+      "info": "#7fcbd9",
+      "keyword": "#d7aad0",
+      "string": "#bbd993"
+    }
+  },
+  "oc-default": {
+    "label": "OpenCode",
+    "source": "opencode",
+    "light": {
+      "canvas": "#f7f7f7",
+      "ink": "#171311",
+      "primary": "#034cff",
+      "accent": "#a753ae",
+      "success": "#12c905",
+      "warning": "#ffdc17",
+      "error": "#fc533a",
+      "info": "#a753ae",
+      "keyword": "#a63277",
+      "string": "#128344"
+    },
+    "dark": {
+      "canvas": "#1f1f1f",
+      "ink": "#f1ece8",
+      "primary": "#fab283",
+      "accent": "#edb2f1",
+      "success": "#12c905",
+      "warning": "#fcd53a",
+      "error": "#fc533a",
+      "info": "#edb2f1",
+      "keyword": "#f398c4",
+      "string": "#80dca1"
+    }
+  },
+  "oc-amoled": {
+    "label": "AMOLED",
+    "source": "opencode",
+    "light": {
+      "canvas": "#f0f0f0",
+      "ink": "#0a0a0a",
+      "primary": "#6200ff",
+      "accent": "#ff0080",
+      "success": "#00e676",
+      "warning": "#ffab00",
+      "error": "#ff1744",
+      "info": "#00b0ff",
+      "keyword": "#b800d8",
+      "string": "#007d3d"
+    },
+    "dark": {
+      "canvas": "#000000",
+      "ink": "#ffffff",
+      "primary": "#b388ff",
+      "accent": "#ff4081",
+      "success": "#00ff88",
+      "warning": "#ffea00",
+      "error": "#ff1744",
+      "info": "#18ffff",
+      "keyword": "#ff00ff",
+      "string": "#00ff88"
+    }
+  },
+  "oc-tokyonight": {
+    "label": "Tokyo Night",
+    "source": "opencode",
+    "light": {
+      "canvas": "#e1e2e7",
+      "ink": "#273153",
+      "primary": "#2e7de9",
+      "accent": "#b15c00",
+      "success": "#587539",
+      "warning": "#8c6c3e",
+      "error": "#c94060",
+      "info": "#007197",
+      "keyword": "#833ad8",
+      "string": "#587539"
+    },
+    "dark": {
+      "canvas": "#1a1b26",
+      "ink": "#c0caf5",
+      "primary": "#7aa2f7",
+      "accent": "#ff9e64",
+      "success": "#9ece6a",
+      "warning": "#e0af68",
+      "error": "#f7768e",
+      "info": "#7dcfff",
+      "keyword": "#bb9af7",
+      "string": "#9ece6a"
+    }
+  },
+  "oc-catppuccin": {
+    "label": "Catppuccin",
+    "source": "opencode",
+    "light": {
+      "canvas": "#eff1f5",
+      "ink": "#4c4f69",
+      "primary": "#7287fd",
+      "accent": "#d20f39",
+      "success": "#40a02b",
+      "warning": "#df8e1d",
+      "error": "#d20f39",
+      "info": "#04a5e5",
+      "keyword": "#8839ef",
+      "string": "#40a02b"
+    },
+    "dark": {
+      "canvas": "#1e1e2e",
+      "ink": "#cdd6f4",
+      "primary": "#b4befe",
+      "accent": "#f38ba8",
+      "success": "#a6e3a1",
+      "warning": "#f9e2af",
+      "error": "#f38ba8",
+      "info": "#89dceb",
+      "keyword": "#cba6f7",
+      "string": "#a6e3a1"
+    }
+  },
+  "oc-dracula": {
+    "label": "Dracula",
+    "source": "opencode",
+    "light": {
+      "canvas": "#f8f8f2",
+      "ink": "#1f1f2f",
+      "primary": "#7c6bf5",
+      "accent": "#d16090",
+      "success": "#2fbf71",
+      "warning": "#f7a14d",
+      "error": "#d9536f",
+      "info": "#1d7fc5",
+      "keyword": "#b94a7b",
+      "string": "#596600"
+    },
+    "dark": {
+      "canvas": "#1d1e28",
+      "ink": "#f8f8f2",
+      "primary": "#bd93f9",
+      "accent": "#ff79c6",
+      "success": "#50fa7b",
+      "warning": "#ffb86c",
+      "error": "#ff5555",
+      "info": "#8be9fd",
+      "keyword": "#ff79c6",
+      "string": "#f1fa8c"
+    }
+  },
+  "oc-github": {
+    "label": "GitHub",
+    "source": "opencode",
+    "light": {
+      "canvas": "#ffffff",
+      "ink": "#24292f",
+      "primary": "#0969da",
+      "accent": "#1b7c83",
+      "success": "#1a7f37",
+      "warning": "#9a6700",
+      "error": "#cf222e",
+      "info": "#bc4c00",
+      "keyword": "#cf222e",
+      "string": "#0969da"
+    },
+    "dark": {
+      "canvas": "#0d1117",
+      "ink": "#c9d1d9",
+      "primary": "#58a6ff",
+      "accent": "#39c5cf",
+      "success": "#3fb950",
+      "warning": "#e3b341",
+      "error": "#f85149",
+      "info": "#d29922",
+      "keyword": "#ff7b72",
+      "string": "#39c5cf"
+    }
+  },
+  "oc-nord": {
+    "label": "Nord",
+    "source": "opencode",
+    "light": {
+      "canvas": "#eceff4",
+      "ink": "#2e3440",
+      "primary": "#5e81ac",
+      "accent": "#bf616a",
+      "success": "#8fbcbb",
+      "warning": "#d08770",
+      "error": "#bf616a",
+      "info": "#81a1c1",
+      "keyword": "#4c6e98",
+      "string": "#5c7345"
+    },
+    "dark": {
+      "canvas": "#2e3440",
+      "ink": "#e5e9f0",
+      "primary": "#88c0d0",
+      "accent": "#d57780",
+      "success": "#a3be8c",
+      "warning": "#d08770",
+      "error": "#bf616a",
+      "info": "#81a1c1",
+      "keyword": "#81a1c1",
+      "string": "#a3be8c"
+    }
+  },
+  "oc-gruvbox": {
+    "label": "Gruvbox",
+    "source": "opencode",
+    "light": {
+      "canvas": "#fbf1c7",
+      "ink": "#3c3836",
+      "primary": "#076678",
+      "accent": "#9d0006",
+      "success": "#79740e",
+      "warning": "#b57614",
+      "error": "#9d0006",
+      "info": "#8f3f71",
+      "keyword": "#9d0006",
+      "string": "#79740e"
+    },
+    "dark": {
+      "canvas": "#282828",
+      "ink": "#ebdbb2",
+      "primary": "#83a598",
+      "accent": "#fb4934",
+      "success": "#b8bb26",
+      "warning": "#fabd2f",
+      "error": "#fb4934",
+      "info": "#d3869b",
+      "keyword": "#ff523c",
+      "string": "#b8bb26"
+    }
+  },
+  "oc-rosepine": {
+    "label": "Rosé Pine",
+    "source": "opencode",
+    "light": {
+      "canvas": "#faf4ed",
+      "ink": "#575279",
+      "primary": "#31748f",
+      "accent": "#d7827e",
+      "success": "#286983",
+      "warning": "#ea9d34",
+      "error": "#b4637a",
+      "info": "#56949f",
+      "keyword": "#286983",
+      "string": "#9d6300"
+    },
+    "dark": {
+      "canvas": "#191724",
+      "ink": "#e0def4",
+      "primary": "#9ccfd8",
+      "accent": "#ebbcba",
+      "success": "#31748f",
+      "warning": "#f6c177",
+      "error": "#eb6f92",
+      "info": "#9ccfd8",
+      "keyword": "#488aa5",
+      "string": "#f6c177"
+    }
+  },
+  "oc-everforest": {
+    "label": "Everforest",
+    "source": "opencode",
+    "light": {
+      "canvas": "#fdf6e3",
+      "ink": "#5c6a72",
+      "primary": "#8da101",
+      "accent": "#df69ba",
+      "success": "#8da101",
+      "warning": "#f57d26",
+      "error": "#f85552",
+      "info": "#35a77c",
+      "keyword": "#b74495",
+      "string": "#687800"
+    },
+    "dark": {
+      "canvas": "#2d353b",
+      "ink": "#d3c6aa",
+      "primary": "#a7c080",
+      "accent": "#d699b6",
+      "success": "#a7c080",
+      "warning": "#e69875",
+      "error": "#e67e80",
+      "info": "#83c092",
+      "keyword": "#d699b6",
+      "string": "#a7c080"
+    }
+  },
+  "oc-kanagawa": {
+    "label": "Kanagawa",
+    "source": "opencode",
+    "light": {
+      "canvas": "#f2e9de",
+      "ink": "#54433a",
+      "primary": "#2d4f67",
+      "accent": "#d27e99",
+      "success": "#6f894e",
+      "warning": "#cc6d00",
+      "error": "#e82424",
+      "info": "#4d699b",
+      "keyword": "#624c83",
+      "string": "#597137"
+    },
+    "dark": {
+      "canvas": "#1f1f28",
+      "ink": "#dcd7ba",
+      "primary": "#7e9cd8",
+      "accent": "#d27e99",
+      "success": "#98bb6c",
+      "warning": "#d7a657",
+      "error": "#e82424",
+      "info": "#76946a",
+      "keyword": "#957fb8",
+      "string": "#98bb6c"
+    }
+  },
+  "oc-synthwave84": {
+    "label": "Synthwave '84",
+    "source": "opencode",
+    "light": {
+      "canvas": "#fafafa",
+      "ink": "#262335",
+      "primary": "#00bcd4",
+      "accent": "#9c27b0",
+      "success": "#4caf50",
+      "warning": "#ff9800",
+      "error": "#f44336",
+      "info": "#ff5722",
+      "keyword": "#e10b5d",
+      "string": "#a76200"
+    },
+    "dark": {
+      "canvas": "#262335",
+      "ink": "#ffffff",
+      "primary": "#36f9f6",
+      "accent": "#b084eb",
+      "success": "#72f1b8",
+      "warning": "#fede5d",
+      "error": "#fe4450",
+      "info": "#ff8b39",
+      "keyword": "#ff7edb",
+      "string": "#fede5d"
+    }
+  },
+  "oc-one-dark": {
+    "label": "One Dark",
+    "source": "opencode",
+    "light": {
+      "canvas": "#fafafa",
+      "ink": "#383a42",
+      "primary": "#4078f2",
+      "accent": "#0184bc",
+      "success": "#50a14f",
+      "warning": "#c18401",
+      "error": "#e45649",
+      "info": "#986801",
+      "keyword": "#a626a4",
+      "string": "#318331"
+    },
+    "dark": {
+      "canvas": "#282c34",
+      "ink": "#abb2bf",
+      "primary": "#61afef",
+      "accent": "#56b6c2",
+      "success": "#98c379",
+      "warning": "#e5c07b",
+      "error": "#e06c75",
+      "info": "#d19a66",
+      "keyword": "#c678dd",
+      "string": "#98c379"
+    }
+  },
+  "oc-matrix": {
+    "label": "Matrix",
+    "source": "opencode",
+    "light": {
+      "canvas": "#eef3ea",
+      "ink": "#203022",
+      "primary": "#1cc24b",
+      "accent": "#c770ff",
+      "success": "#1cc24b",
+      "warning": "#e6ff57",
+      "error": "#ff4b4b",
+      "info": "#30b3ff",
+      "keyword": "#9b42d0",
+      "string": "#007f2b"
+    },
+    "dark": {
+      "canvas": "#0a0e0a",
+      "ink": "#62ff94",
+      "primary": "#2eff6a",
+      "accent": "#c770ff",
+      "success": "#62ff94",
+      "warning": "#e6ff57",
+      "error": "#ff4b4b",
+      "info": "#30b3ff",
+      "keyword": "#c770ff",
+      "string": "#1cc24b"
+    }
+  },
+  "oc-vercel": {
+    "label": "Vercel",
+    "source": "opencode",
+    "light": {
+      "canvas": "#ffffff",
+      "ink": "#171717",
+      "primary": "#0070f3",
+      "accent": "#8e4ec6",
+      "success": "#388e3c",
+      "warning": "#ff9500",
+      "error": "#dc3545",
+      "info": "#0070f3",
+      "keyword": "#da2c76",
+      "string": "#20873a"
+    },
+    "dark": {
+      "canvas": "#000000",
+      "ink": "#ededed",
+      "primary": "#0070f3",
+      "accent": "#8e4ec6",
+      "success": "#46a758",
+      "warning": "#ffb224",
+      "error": "#e5484d",
+      "info": "#52a8ff",
+      "keyword": "#f75590",
+      "string": "#63c46d"
+    }
+  },
+  "oc-nightowl": {
+    "label": "Night Owl",
+    "source": "opencode",
+    "light": {
+      "canvas": "#f0f0f0",
+      "ink": "#403f53",
+      "primary": "#4876d6",
+      "accent": "#aa0982",
+      "success": "#2aa298",
+      "warning": "#c96765",
+      "error": "#de3d3b",
+      "info": "#4876d6",
+      "keyword": "#9649c0",
+      "string": "#2aa298"
+    },
+    "dark": {
+      "canvas": "#011627",
+      "ink": "#d6deeb",
+      "primary": "#82aaff",
+      "accent": "#f78c6c",
+      "success": "#c5e478",
+      "warning": "#ecc48d",
+      "error": "#ef5350",
+      "info": "#82aaff",
+      "keyword": "#c792ea",
+      "string": "#ecc48d"
+    }
+  },
+  "oc-solarized": {
+    "label": "Solarized",
+    "source": "opencode",
+    "light": {
+      "canvas": "#fdf6e3",
+      "ink": "#586e75",
+      "primary": "#268bd2",
+      "accent": "#d33682",
+      "success": "#859900",
+      "warning": "#b58900",
+      "error": "#dc322f",
+      "info": "#2aa198",
+      "keyword": "#667800",
+      "string": "#007e78"
+    },
+    "dark": {
+      "canvas": "#002b36",
+      "ink": "#93a1a1",
+      "primary": "#6c71c4",
+      "accent": "#d33682",
+      "success": "#859900",
+      "warning": "#b58900",
+      "error": "#dc322f",
+      "info": "#2aa198",
+      "keyword": "#859900",
+      "string": "#2aa198"
+    }
+  },
+  "oc-monokai": {
+    "label": "Monokai",
+    "source": "opencode",
+    "light": {
+      "canvas": "#fdf8ec",
+      "ink": "#292318",
+      "primary": "#bf7bff",
+      "accent": "#d9487c",
+      "success": "#4fb54b",
+      "warning": "#f1a948",
+      "error": "#e54b4b",
+      "info": "#2d9ad7",
+      "keyword": "#ca3a70",
+      "string": "#8a6500"
+    },
+    "dark": {
+      "canvas": "#272822",
+      "ink": "#f8f8f2",
+      "primary": "#ae81ff",
+      "accent": "#f92672",
+      "success": "#a6e22e",
+      "warning": "#fd971f",
+      "error": "#f92672",
+      "info": "#66d9ef",
+      "keyword": "#ff467e",
+      "string": "#e6db74"
+    }
+  },
+  "oc-aura": {
+    "label": "Aura",
+    "source": "opencode",
+    "light": {
+      "canvas": "#f5f0ff",
+      "ink": "#2d2640",
+      "primary": "#a277ff",
+      "accent": "#d94f4f",
+      "success": "#40bf7a",
+      "warning": "#d9a24a",
+      "error": "#d94f4f",
+      "info": "#5bb8d9",
+      "keyword": "#7755db",
+      "string": "#197e4b"
+    },
+    "dark": {
+      "canvas": "#15141b",
+      "ink": "#edecee",
+      "primary": "#a277ff",
+      "accent": "#ff6767",
+      "success": "#61ffca",
+      "warning": "#ffca85",
+      "error": "#ff6767",
+      "info": "#82e2ff",
+      "keyword": "#a277ff",
+      "string": "#61ffca"
+    }
+  },
+  "oc-carbonfox": {
+    "label": "Carbonfox",
+    "source": "opencode",
+    "light": {
+      "canvas": "#f4f4f4",
+      "ink": "#161616",
+      "primary": "#0072c3",
+      "accent": "#da1e28",
+      "success": "#198038",
+      "warning": "#f1c21b",
+      "error": "#da1e28",
+      "info": "#0043ce",
+      "keyword": "#8a3efc",
+      "string": "#198038"
+    },
+    "dark": {
+      "canvas": "#393939",
+      "ink": "#f2f4f8",
+      "primary": "#33b1ff",
+      "accent": "#ff8389",
+      "success": "#42be65",
+      "warning": "#f1c21b",
+      "error": "#ff8389",
+      "info": "#78a9ff",
+      "keyword": "#be95ff",
+      "string": "#42be65"
+    }
+  }
+}

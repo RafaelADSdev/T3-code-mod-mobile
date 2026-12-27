@@ -7,7 +7,8 @@ import type { T3Highlights } from "@t3tools/mobile-highlights-native";
 import { NitroModules } from "react-native-nitro-modules";
 
 import { highlightLanguageId } from "./highlightLanguage";
-import { HIGHLIGHTS_THEME_STYLES } from "./highlights.generated";
+import { syntaxStyles } from "./themeCodeColors";
+import type { MobileThemeId } from "./mobileTheme";
 
 export type HighlightScheme = "light" | "dark";
 
@@ -37,6 +38,7 @@ export interface TokenizedCode {
   readonly highlightLine: (
     index: number,
     scheme: HighlightScheme,
+    themeId?: MobileThemeId,
   ) => ReadonlyArray<HighlightedToken> | undefined;
 }
 
@@ -58,7 +60,7 @@ export function tokenizeCode(code: string, language: string): TokenizedCode {
   return {
     byteLength: code.length * 2 + (records?.byteLength ?? 0) + lineStarts.byteLength,
     lineCount: lineStarts.length,
-    highlightLine(index, scheme) {
+    highlightLine(index, scheme, themeId) {
       if (index < 0 || index >= lineStarts.length) return undefined;
       const first = lineStarts[index]!;
       const next = lineStarts[index + 1];
@@ -73,7 +75,7 @@ export function tokenizeCode(code: string, language: string): TokenizedCode {
       if (end - start > MAX_HIGHLIGHTED_LINE_LENGTH) {
         return [{ content: code.slice(start, end), color: null, fontStyle: null }];
       }
-      const styles = HIGHLIGHTS_THEME_STYLES[scheme];
+      const styles = syntaxStyles(themeId, scheme);
       const line: HighlightedToken[] = [];
       for (let at = first; at < last; at += 2) {
         const tokenEnd = records[at]!;
@@ -92,11 +94,12 @@ export function highlightCommand(
   code: string,
   language: "shellscript" | "powershell",
   scheme: HighlightScheme,
+  themeId?: MobileThemeId,
 ): HighlightedLines {
   const tokenize = (text: string, lang: string) => {
     // A missing grammar keeps the shell colors, as on web.
     if (highlightLanguageId(lang) === 0) throw new Error(`No grammar for ${lang}`);
-    return withOffsets(text, highlightCode(text, lang, scheme));
+    return withOffsets(text, highlightCode(text, lang, scheme, themeId));
   };
   const embedded = language === "shellscript" ? embeddedScripts(code) : [];
   return withEmbeddedScripts(code, tokenize(code, language), embedded, tokenize).map((line) =>
@@ -147,9 +150,10 @@ export function highlightCode(
   code: string,
   language: string,
   scheme: HighlightScheme,
+  themeId?: MobileThemeId,
 ): HighlightedLines {
   const source = tokenizeCode(code, language);
   return Array.from({ length: source.lineCount }, (_, index) =>
-    source.highlightLine(index, scheme)!,
+    source.highlightLine(index, scheme, themeId)!,
   );
 }

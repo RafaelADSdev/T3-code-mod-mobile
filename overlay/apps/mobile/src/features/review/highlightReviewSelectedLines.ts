@@ -1,3 +1,4 @@
+import type { MobileThemeId } from "../../lib/mobileTheme";
 import { resolveHighlightLanguage } from "../../lib/highlightLanguage";
 import { highlightCode, type HighlightScheme } from "../../lib/highlights";
 import type { ReviewHighlightedToken } from "./reviewHighlightedToken.types";
@@ -82,6 +83,7 @@ export function highlightReviewSelectedLines(input: {
   readonly filePath: string;
   readonly lines: ReadonlyArray<ReviewRenderableLineRow>;
   readonly theme: HighlightScheme;
+  readonly themeId?: MobileThemeId;
 }): Record<string, ReadonlyArray<ReviewHighlightedToken>> {
   if (input.lines.length === 0) {
     return {};
@@ -92,7 +94,12 @@ export function highlightReviewSelectedLines(input: {
   const deletionLines = input.lines.filter((line) => line.change === "delete");
   const additionLikeLines = input.lines.filter((line) => line.change !== "delete");
   const highlightSide = (lines: ReadonlyArray<ReviewRenderableLineRow>) =>
-    highlightCode(lines.map((line) => line.content).join("\n"), language, input.theme);
+    highlightCode(
+      lines.map((line) => line.content).join("\n"),
+      language,
+      input.theme,
+      input.themeId,
+    );
   const deletionTokens = highlightSide(deletionLines);
   const additionTokens = highlightSide(additionLikeLines);
 

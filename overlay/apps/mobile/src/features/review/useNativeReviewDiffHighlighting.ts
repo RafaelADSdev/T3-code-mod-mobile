@@ -1,3 +1,4 @@
+import type { MobileThemeId } from "../../lib/mobileTheme";
 import type { HighlightScheme } from "../../lib/highlights";
 
 import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
@@ -25,11 +26,12 @@ export function useNativeReviewDiffHighlighting(input: {
   readonly files: ReadonlyArray<NativeReviewDiffFile>;
   readonly rows: ReadonlyArray<NativeReviewDiffRow>;
   readonly scheme: HighlightScheme;
+  readonly themeId: MobileThemeId;
   readonly collapsedFileIds: ReadonlySet<string>;
   readonly resetKey: string;
   readonly enabled: boolean;
 }) {
-  const { collapsedFileIds, enabled, files, resetKey, rows, scheme } = input;
+  const { collapsedFileIds, enabled, files, resetKey, rows, scheme, themeId } = input;
   const highlightedRowIdsRef = useRef<Set<string>>(new Set());
   const viewportScope = `${enabled}:${resetKey}:${rows.length}`;
   const [viewport, setViewport] = useState<{
@@ -127,6 +129,7 @@ export function useNativeReviewDiffHighlighting(input: {
             files,
             rows,
             scheme,
+            themeId,
             collapsedFileIds,
             firstRowIndex: requestRange.firstRowIndex,
             lastRowIndex: requestRange.lastRowIndex,
@@ -184,7 +187,7 @@ export function useNativeReviewDiffHighlighting(input: {
       traceDiffHighlight("viewport-abort", { generation, reset });
       abortController.abort();
     };
-  }, [collapsedFileIds, enabled, files, resetKey, rows, scheme, viewport, viewportScope]);
+  }, [collapsedFileIds, enabled, files, resetKey, rows, scheme, themeId, viewport, viewportScope]);
 
   const acknowledgeTokenPatch = (payload: Readonly<Record<string, unknown>>) => {
     const pending = pendingPatchesRef.current;

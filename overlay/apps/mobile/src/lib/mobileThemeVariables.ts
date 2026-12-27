@@ -1,8 +1,10 @@
+import { mixSurface } from "./themePresets";
 import defaultThemeVariables from "../../generated-uniwind-default-theme-variables.json";
 import {
   DEFAULT_MOBILE_THEME_ID,
   flattenThemeColor,
   getMobileThemeVariables,
+  themeAccentWithContrast,
   themeColorWithAlpha,
   themeColorWithContrast,
   type MobileThemeAppearance,
@@ -14,12 +16,7 @@ const defaults = defaultThemeVariables as Readonly<
   Record<MobileThemeAppearance, MobileThemeVariables>
 >;
 
-const CARD_TEXT_ROLES = [
-  "--color-foreground-secondary",
-  "--color-foreground-muted",
-  "--color-placeholder",
-  "--color-primary-text",
-] as const;
+const runtimeVariables = new Map<string, MobileThemeVariables>();
 
 // A selected row in a sidebar sits on the drawer, so it must stay visible there with its labels.
 function withVisibleSelection(variables: MobileThemeVariables): MobileThemeVariables {
@@ -47,7 +44,16 @@ export function getMobileThemeRuntimeVariables(
   appearance: MobileThemeAppearance,
   platform: string,
 ): MobileThemeVariables {
-  return withVisibleSelection(platformThemeVariables(themeId, appearance, platform));
+  const key = `${platform}:${themeId}:${appearance}`;
+  let variables = runtimeVariables.get(key);
+  if (!variables) {
+    const base = platformThemeVariables(themeId, appearance, platform);
+    variables = withVisibleSelection(
+      platform === "android" ? androidColors(base, appearance) : base,
+    );
+    runtimeVariables.set(key, variables);
+  }
+  return variables;
 }
 
 function platformThemeVariables(
@@ -77,25 +83,101 @@ function platformThemeVariables(
   }
   if (platform !== "android") return variables;
 
-  // Android paints the drawer as the page inside a lighter frame, so dark cards lift off both.
-  const screen = variables["--color-screen"];
-  const groupedCard =
-    appearance === "dark"
-      ? themeColorWithContrast(
-          variables["--color-grouped-card"],
-          [screen, flattenThemeColor(frame, screen)],
-          1.2,
-        )
-      : variables["--color-grouped-card"];
-  const readableOnCard = (role: (typeof CARD_TEXT_ROLES)[number]) =>
-    [role, themeColorWithContrast(variables[role], groupedCard)] as const;
   return {
     ...variables,
-    ...Object.fromEntries(CARD_TEXT_ROLES.map(readableOnCard)),
     "--color-header": frame,
     "--color-header-foreground": variables["--color-drawer-foreground"],
-    "--color-drawer": screen,
-    "--color-grouped-card": groupedCard,
+    "--color-drawer": variables["--color-screen"],
+  };
+}
+
+// Check the surfaces the Android shell actually paints, including the raised
+// drawer and composer. Material You overlays its live system colors afterwards.
+function androidColors(
+  v: MobileThemeVariables,
+  appearance: MobileThemeAppearance,
+): MobileThemeVariables {
+  const dark = appearance === "dark";
+  const screen = v["--color-screen"];
+  const header = flattenThemeColor(v["--color-header"], screen);
+  const grouped = themeColorWithContrast(
+    v["--color-grouped-card"],
+    [screen, header, v["--color-sheet-solid"]],
+    dark ? 1.205 : 1.03,
+  );
+  const surfaces = [
+    screen,
+    header,
+    grouped,
+    v["--color-card"],
+    v["--color-card-alt"],
+    v["--color-secondary"],
+    v["--color-sheet-solid"],
+    v["--color-input"],
+  ];
+  const action = themeAccentWithContrast(v["--color-primary"], surfaces, 3.05);
+  const onAction = themeColorWithContrast(v["--color-primary-foreground"], action);
+  const label = themeAccentWithContrast(action, surfaces);
+  const muted = themeColorWithContrast(v["--color-foreground-muted"], surfaces);
+  const message = flattenThemeColor(v["--color-user-bubble"], screen);
+  const messageInk = themeColorWithContrast(v["--color-user-bubble-foreground"], message);
+  const inlineCode = mixSurface(message, messageInk, 0.065);
+  const fence = mixSurface(message, screen, 0.6);
+  const codeBg = v["--color-md-code-bg"];
+  const chip = flattenThemeColor(v["--color-inline-skill-background"], screen);
+  const hover = flattenThemeColor(v["--color-thread-hover"], screen);
+  return {
+    ...v,
+    "--color-status-bar": header,
+    "--color-grouped-card": grouped,
+    "--color-foreground": themeColorWithContrast(v["--color-foreground"], surfaces),
+    "--color-foreground-muted": muted,
+    "--color-foreground-secondary": themeColorWithContrast(
+      v["--color-foreground-secondary"],
+      surfaces,
+    ),
+    "--color-placeholder": themeColorWithContrast(v["--color-placeholder"], surfaces),
+    "--color-drawer-foreground-muted": themeColorWithContrast(
+      v["--color-drawer-foreground-muted"],
+      [screen, hover],
+    ),
+    "--color-primary": action,
+    "--color-primary-foreground": onAction,
+    "--color-primary-text": label,
+    "--color-prominent-action": action,
+    "--color-prominent-action-foreground": onAction,
+    "--color-switch-active-track": action,
+    "--color-switch-active-thumb": onAction,
+    "--color-switch-inactive-thumb": themeColorWithContrast(
+      muted,
+      v["--color-switch-inactive-track"],
+      3.05,
+    ),
+    "--color-focus": action,
+    "--color-chevron": themeColorWithContrast(
+      flattenThemeColor(v["--color-chevron"], grouped),
+      surfaces,
+      3.05,
+    ),
+    "--color-md-link": label,
+    "--color-md-code-text": themeColorWithContrast(v["--color-md-code-text"], codeBg),
+    "--color-md-user-code-bg": inlineCode,
+    "--color-md-user-code-text": themeColorWithContrast(messageInk, inlineCode),
+    "--color-md-user-fence-bg": fence,
+    "--color-md-user-fence-text": themeColorWithContrast(messageInk, fence),
+    "--color-user-bubble-foreground": messageInk,
+    "--color-user-bubble-foreground-muted": themeColorWithContrast(
+      flattenThemeColor(v["--color-user-bubble-foreground-muted"], message),
+      message,
+    ),
+    "--color-user-bubble-skill-foreground": themeAccentWithContrast(
+      v["--color-user-bubble-skill-foreground"],
+      [message],
+    ),
+    "--color-inline-skill-foreground": themeAccentWithContrast(
+      v["--color-inline-skill-foreground"],
+      [chip],
+    ),
   };
 }
 
@@ -169,6 +251,17 @@ function androidWorkspaceColors(appearance: MobileThemeAppearance): MobileThemeV
     "--color-switch-active-thumb": onAccent,
     "--color-switch-inactive-track": line,
     "--color-focus": accent,
+    "--color-md-code-bg": dark ? "#211e28" : "#efecf5",
+    "--color-md-code-text": ink,
+    "--color-md-blockquote-bg": surface,
+    "--color-md-blockquote-border": accent,
+    "--color-md-hr": divider,
+    "--color-inline-skill-background": selected,
+    "--color-inline-skill-border": themeColorWithAlpha(accent, 0.45),
+    "--color-inline-skill-foreground": accent,
+    "--color-glass-surface": themeColorWithAlpha(surface, 0.8),
+    "--color-glass-fallback": themeColorWithAlpha(surface, 0.94),
+    "--color-glass-tint": themeColorWithAlpha(surface, 0.22),
     "--color-md-body": ink,
     "--color-md-strong": ink,
     "--color-md-link": accent,

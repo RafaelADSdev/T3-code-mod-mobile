@@ -122,17 +122,15 @@ const systemColorPalettesAtom = Atom.make((get): MaterialYouPalettes | null => {
   return initial;
 }).pipe(Atom.withLabel("mobile:system-color-palettes"));
 
-function resolveThemeVariablesByAppearance(
-  themeIds: MobileThemeIds,
+export function resolveAppearanceTheme(
+  themeId: MobileThemeId,
+  appearance: MobileThemeAppearance,
   palettes: MaterialYouPalettes | null,
-): Readonly<Record<MobileThemeAppearance, MobileThemeVariables>> {
-  const resolve = (appearance: MobileThemeAppearance) => {
-    const base = getMobileThemeRuntimeVariables(themeIds[appearance], appearance, Platform.OS);
-    return themeIds[appearance] === "material-you" && palettes
-      ? materialYouPaletteToMobileThemeVariables(palettes[appearance], appearance, base)
-      : base;
-  };
-  return { light: resolve("light"), dark: resolve("dark") };
+): MobileThemeVariables {
+  const base = getMobileThemeRuntimeVariables(themeId, appearance, Platform.OS);
+  return themeId === "material-you" && palettes
+    ? materialYouPaletteToMobileThemeVariables(palettes[appearance], appearance, base)
+    : base;
 }
 
 /** The appearance whose theme is on screen, read from the native scheme. */
@@ -232,9 +230,12 @@ export function AppearancePreferencesProvider(props: { readonly children: ReactN
   const themeId = themeIds[themeAppearance];
   const systemColorsActive = themeId === "material-you" && isSystemColorsAvailable;
   const systemColorPalettes = useAtomValue(systemColorPalettesAtom);
-  const themeVariablesByAppearance = resolveThemeVariablesByAppearance(
-    themeIds,
-    systemColorPalettes,
+  const themeVariablesByAppearance = useMemo(
+    () => ({
+      light: resolveAppearanceTheme(themeIds.light, "light", systemColorPalettes),
+      dark: resolveAppearanceTheme(themeIds.dark, "dark", systemColorPalettes),
+    }),
+    [themeIds, systemColorPalettes],
   );
   const themeVariables = themeVariablesByAppearance[themeAppearance];
   const activeThemeName = getMobileUniwindThemeName(themeId, themeAppearance);

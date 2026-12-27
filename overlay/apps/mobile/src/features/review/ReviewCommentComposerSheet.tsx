@@ -54,7 +54,7 @@ export function ReviewCommentComposerSheet(props: ReviewCommentComposerSheetProp
   const navigation = useNavigation();
   const gt = useGT();
   const { width } = useWindowDimensions();
-  const { themeAppearance: selectedTheme } = useAppearancePreferences();
+  const { themeAppearance: selectedTheme, themeId } = useAppearancePreferences();
   const target = useReviewCommentTarget();
   const { codeSurface } = useAppearanceCodeSurface();
   const { environmentId, threadId } = props.route.params;
@@ -100,9 +100,10 @@ export function ReviewCommentComposerSheet(props: ReviewCommentComposerSheetProp
         filePath: target.filePath,
         lines,
         theme: selectedTheme,
+        themeId,
       }),
     };
-  }, [selectedTheme, target]);
+  }, [selectedTheme, target, themeId]);
   const firstLine = selectedLines[0] ?? null;
   const lastLine = selectedLines[selectedLines.length - 1] ?? null;
   const firstNumber = firstLine ? getReviewUnifiedLineNumber(firstLine) : null;

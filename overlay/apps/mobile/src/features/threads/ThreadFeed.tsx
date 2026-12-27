@@ -3274,12 +3274,12 @@ type UserMessageContentProps = {
 };
 
 function FileQuotePreview({ record }: { readonly record: ReviewCommentContextRecord }) {
-  const { themeAppearance } = useAppearancePreferences();
+  const { themeAppearance, themeId } = useAppearancePreferences();
   const { lines, code } = fileQuotePreview(record);
   const language = resolveHighlightLanguage({ path: record.filePath });
   const tokens =
     code && language !== "text"
-      ? withTokenStarts(highlightCode(code, language, themeAppearance))
+      ? withTokenStarts(highlightCode(code, language, themeAppearance, themeId))
       : null;
   return (
     <View className="flex-row gap-3">

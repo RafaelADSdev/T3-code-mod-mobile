@@ -1,8 +1,9 @@
+import { isThemePreset, mixSurface, themePreset } from "../../lib/themePresets";
+import { getMobileThemeRuntimeVariables } from "../../lib/mobileThemeVariables";
 import {
-  getMobileThemeColors,
-  getMobileThemeVariables,
-  themeColorToNativeColor,
+  themeAccentWithContrast,
   type MobileThemeId,
+  type MobileThemeVariables,
 } from "../../lib/mobileTheme";
 
 export type TerminalAppearanceScheme = "light" | "dark";
@@ -36,82 +37,72 @@ type TerminalPalette = readonly [
   string,
 ];
 
-const PIERRE_LIGHT_THEME: TerminalTheme = {
-  background: "#fcfcfc",
-  foreground: "#6C6C71",
-  mutedForeground: "#8E8E95",
-  border: "#eeeeef",
-  cursorForeground: "#009fff",
-  cursorBackground: "#fcfcfc",
-  palette: [
-    "#1F1F21",
-    "#ff2e3f",
-    "#0dbe4e",
-    "#ffca00",
-    "#009fff",
-    "#c635e4",
-    "#08c0ef",
-    "#c6c6c8",
-    "#1F1F21",
-    "#ff2e3f",
-    "#0dbe4e",
-    "#ffca00",
-    "#009fff",
-    "#c635e4",
-    "#08c0ef",
-    "#c6c6c8",
-  ],
-};
-
-const PIERRE_DARK_THEME: TerminalTheme = {
-  background: "#0a0a0a",
-  foreground: "#adadb1",
-  mutedForeground: "#8E8E95",
-  border: "#2e2e30",
-  cursorForeground: "#009fff",
-  cursorBackground: "#0a0a0a",
-  palette: [
-    "#141415",
-    "#ff2e3f",
-    "#0dbe4e",
-    "#ffca00",
-    "#009fff",
-    "#c635e4",
-    "#08c0ef",
-    "#c6c6c8",
-    "#141415",
-    "#ff2e3f",
-    "#0dbe4e",
-    "#ffca00",
-    "#009fff",
-    "#c635e4",
-    "#08c0ef",
-    "#c6c6c8",
-  ],
-};
-
-function getPierreTerminalTheme(scheme: TerminalAppearanceScheme): TerminalTheme {
-  return scheme === "light" ? PIERRE_LIGHT_THEME : PIERRE_DARK_THEME;
+// ANSI normal and bright colors stay legible against their actual terminal
+// background. The older themes supply semantic roles rather than ANSI seeds.
+function ansiColors(
+  id: MobileThemeId,
+  scheme: TerminalAppearanceScheme,
+  v: MobileThemeVariables,
+): TerminalPalette {
+  const dark = scheme === "dark";
+  const seed = isThemePreset(id)
+    ? themePreset(id)[scheme]
+    : {
+        canvas: v["--color-screen"],
+        ink: v["--color-foreground"],
+        error: v["--color-danger-foreground"],
+        success: dark ? "#60d199" : "#077649",
+        warning: dark ? "#ffd452" : "#985000",
+        info: dark ? "#68cdf2" : "#1159ba",
+        keyword: dark ? "#d598ff" : "#782aa3",
+        primary: v["--color-primary"],
+      };
+  const ink = dark ? "#ffffff" : "#000000";
+  const readable = (color: string) => themeAccentWithContrast(color, [seed.canvas]);
+  const bright = (color: string) => readable(mixSurface(color, ink, 0.21));
+  const { error, success, warning, info, keyword, primary } = seed;
+  return [
+    dark ? seed.canvas : "#111111",
+    readable(error),
+    readable(success),
+    readable(warning),
+    readable(info),
+    readable(keyword),
+    readable(primary),
+    readable(seed.ink),
+    readable(mixSurface(seed.canvas, seed.ink, 0.6)),
+    bright(error),
+    bright(success),
+    bright(warning),
+    bright(info),
+    bright(keyword),
+    bright(primary),
+    ink,
+  ];
 }
+
+const terminalThemes = new Map<string, TerminalTheme>();
 
 export function getMobileTerminalTheme(
   themeId: MobileThemeId,
   scheme: TerminalAppearanceScheme,
 ): TerminalTheme {
-  const base = getPierreTerminalTheme(scheme);
-  const paletteId = themeId === "material-you" ? "t3-code" : themeId;
-  const palette = getMobileThemeColors(paletteId, scheme);
-  const colors = getMobileThemeVariables(paletteId, scheme);
-  const background = themeColorToNativeColor(palette.terminalBackground);
-  return {
-    ...base,
+  const key = `${themeId}:${scheme}`;
+  const cached = terminalThemes.get(key);
+  if (cached) return cached;
+  const colors = getMobileThemeRuntimeVariables(themeId, scheme, "android");
+  const background = colors["--color-screen"];
+  const theme = {
+    palette: ansiColors(themeId, scheme, colors),
     background,
-    foreground: themeColorToNativeColor(palette.terminalForeground),
+    foreground: colors["--color-foreground"],
     mutedForeground: colors["--color-foreground-muted"],
     border: colors["--color-border"],
-    cursorForeground: themeColorToNativeColor(palette.terminalCursor),
+    cursorForeground: colors["--color-primary-text"],
     cursorBackground: background,
   };
+  terminalThemes.set(key, theme);
+  return theme;
 }
 
 export function buildGhosttyThemeConfig(theme: TerminalTheme): string {

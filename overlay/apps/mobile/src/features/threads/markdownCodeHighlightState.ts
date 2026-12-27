@@ -1,3 +1,4 @@
+import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
 import { useMemo } from "react";
 
 import { resolveHighlightLanguage } from "../../lib/highlightLanguage";
@@ -9,13 +10,14 @@ export function useMarkdownCodeHighlight(input: {
   readonly language: string | null | undefined;
   readonly theme: HighlightScheme;
 }): HighlightedLines | null {
+  const { themeId } = useAppearancePreferences();
   const { code, enabled, theme } = input;
   const language = input.language?.trim();
   return useMemo(
     () =>
       enabled && language
-        ? highlightCode(code, resolveHighlightLanguage({ language }), theme)
+        ? highlightCode(code, resolveHighlightLanguage({ language }), theme, themeId)
         : null,
-    [code, enabled, language, theme],
+    [code, enabled, language, theme, themeId],
   );
 }

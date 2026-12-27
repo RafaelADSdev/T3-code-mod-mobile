@@ -4,7 +4,36 @@
 
 **Mod independente do [T3 Code Mobile](https://github.com/pingdotgg/t3code/tree/3ba10f40a5de3506f5f72996027c193ab01dee78/apps/mobile)**, com interface em português do Brasil e navegação inspirada no OpenCode. Este projeto é mantido pela comunidade e não tem vínculo, aprovação ou suporte da T3 Tools, Inc.
 
-[**Baixar Rafa Code 1.2.0 para Android ARM64 · 53,12 MB**](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/download/v1.2.0/Rafa-Code-1.2.0-arm64-v8a.apk) · [Notas da versão e SHA-256](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/latest)
+[**Baixar Rafa Code 1.3.0 para Android ARM64 · 53,14 MB**](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/download/v1.3.0/Rafa-Code-1.3.0-arm64-v8a.apk) · [Notas da versão e SHA-256](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/latest)
+
+## Temas da versão 1.3.0
+
+<p>
+  <img src="./docs/11-tema-cafe.png" alt="Café claro selecionado na galeria" width="31%">
+  <img src="./docs/12-tema-arpoador.png" alt="Arpoador escuro com fundo azul e destaque turquesa" width="31%">
+  <img src="./docs/13-tema-amoled.png" alt="AMOLED no modo escuro, com fundo preto" width="31%">
+</p>
+
+Prévias da galeria em React Native Web, renderizadas com os componentes do aplicativo. A aparência de fontes e controles pode variar no Android.
+
+O Rafa Code tem **30 temas com versões clara e escura**. As cores estão incluídas no APK. O Material You também fica disponível nos aparelhos compatíveis.
+
+1. Abra **Configurações → Aparência**. Em **Temas**, toque no cartão **Claro** ou **Escuro**.
+2. Escolha uma coleção ou busque pelo nome. A busca aceita `acai`, `ipe` e `cafe` sem acentos.
+3. Toque em uma miniatura para ver a galeria e a amostra de código nas novas cores. Feche no **X** ou volte para descartar.
+4. Toque em **Aplicar** para alterar o modo escolhido ou em **Usar nos dois** para combinar as duas versões da mesma paleta.
+
+Em **Esquema de cores**, escolha **Sistema** para acompanhar o celular. Experimente Café de dia e Arpoador à noite. Para usar fundo preto puro, abra **Escuro → OpenCode → AMOLED**, toque em **Aplicar** e deixe o esquema em **Escuro**, ou em **Sistema** quando o celular estiver no modo escuro.
+
+### Coleções
+
+- **Rafa Code** inclui Arpoador, Ipê, Açaí e Café.
+- **OpenCode** reúne 20 adaptações do [catálogo original](https://github.com/anomalyco/opencode/tree/aafc004f1801e1e5c459665783f8ae791ce2b8bf/packages/ui/src/theme/themes). A coleção inclui OpenCode, AMOLED, Tokyo Night, Catppuccin, Dracula, GitHub, Nord, Gruvbox, Rosé Pine, Everforest, Kanagawa, Synthwave '84, One Dark, Matrix, Vercel, Night Owl, Solarized, Monokai, Aura e Carbonfox. Veja os [créditos e a licença](./NOTICE-OpenCode.md).
+- **T3** mantém os seis temas anteriores e o Material You quando disponível. As escolhas salvas antes da atualização continuam válidas.
+
+Os destaques da navegação, os balões, o realce de código, o terminal e as linhas adicionadas ou removidas nas revisões acompanham a paleta. O app calcula as cores de cada combinação na primeira utilização e as reaproveita durante a sessão.
+
+## Outras telas
 
 <p>
   <img src="./docs/01-conversas.png" alt="Lista de conversas" width="30%">
@@ -14,7 +43,7 @@
 
 Prévias da interface anterior, renderizadas com React Native Web e dados de exemplo. [Ver ajustes](./docs/08-ajustes-escuro.png) · [Ver uso](./docs/05-uso.png)
 
-## Novidades da versão 1.2.0
+## Conversas e animações da versão 1.2.0
 
 - Quando o agente começa um trabalho, a conversa desce para **Em andamento** com um indicador azul e o tempo de execução. Ela volta para a lista principal quando o agente termina ou precisa da sua resposta. Conversas fixadas e grupos mantêm suas posições.
 - Em listas curtas, **Em andamento**, **Adiadas** e **Concluídas** ficam na parte inferior, acima dos controles. Conforme a lista cresce, o espaço entre as seções diminui até desaparecer.
@@ -32,7 +61,7 @@ Prévias da interface anterior, renderizadas com React Native Web e dados de exe
 
 ## Instalação e conexão
 
-1. Baixe [`Rafa-Code-1.2.0-arm64-v8a.apk`](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/download/v1.2.0/Rafa-Code-1.2.0-arm64-v8a.apk). Se já usa o Rafa Code 1.1.0 com assinatura v2, instale por cima para manter a sessão e os ajustes. Você pode manter o T3 Code oficial instalado.
+1. Baixe [`Rafa-Code-1.3.0-arm64-v8a.apk`](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/download/v1.3.0/Rafa-Code-1.3.0-arm64-v8a.apk). Se já usa o Rafa Code 1.2.0 ou 1.1.0 com assinatura v2, instale por cima. O Android conserva os dados do aplicativo ao atualizar. Você pode manter o T3 Code oficial instalado.
 2. Abra o APK pelo gerenciador de arquivos. Se o Android pedir, autorize essa origem para a instalação e remova a permissão depois. Mantenha o Play Protect ativado.
 3. Em **Configurações → Conta T3**, digite o e-mail da sua conta T3 e toque em **Continuar**. Se a tela de login aparecer ao abrir o app, use esse mesmo campo. Faça a verificação solicitada pelo Clerk dentro do app.
 4. Em **Ambientes**, escolha o computador e o projeto. Toque no lápis para iniciar uma sessão.
@@ -49,10 +78,10 @@ Também é possível adicionar um ambiente por QR ou link de pareamento em uma r
 
 ### Conferir o download
 
-O APK tem assinaturas v1 e v2 com o mesmo certificado do Rafa Code 1.1.0. A [release 1.2.0](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/tag/v1.2.0) inclui o APK e o arquivo [SHA256SUMS.txt](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/download/v1.2.0/SHA256SUMS.txt) para conferir o download.
+O APK tem assinaturas v1 e v2 com o mesmo certificado das versões 1.1.0 e 1.2.0. O identificador continua sendo `dev.rafaelads.rafacode` e o código de versão é `4`. A [release 1.3.0](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/tag/v1.3.0) inclui o APK e o arquivo [SHA256SUMS.txt](https://github.com/RafaelADSdev/T3-code-mod-mobile/releases/download/v1.3.0/SHA256SUMS.txt) para conferir o download.
 
 ```text
-58e85d370c018835792a3320922309c4dfa94d9167f953b897bd2177919f6a0a  Rafa-Code-1.2.0-arm64-v8a.apk
+330a49b8cee605afbe99975f7cfa33b74c112f218546adfeced00ff5d15e312c  Rafa-Code-1.3.0-arm64-v8a.apk
 ```
 
 ## Código e compilação

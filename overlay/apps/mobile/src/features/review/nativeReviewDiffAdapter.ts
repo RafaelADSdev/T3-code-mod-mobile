@@ -1,3 +1,4 @@
+import { themeCodePalette } from "../../lib/themeCodeColors";
 import { wordDiffCannotStayWithinCoverage } from "@t3tools/client-runtime/word-diff-coverage";
 import { cutLineNoteStart } from "@t3tools/shared/diffCutLines";
 import { diffChangeMarker, findDiffExcerptInRows } from "@t3tools/shared/diffExcerpt";
@@ -10,7 +11,7 @@ import * as Function from "effect/Function";
 import type { ResolvedMobileCodeSurface } from "../../lib/appearancePreferences";
 import { resolveHighlightLanguage } from "../../lib/highlightLanguage";
 import { type MobileThemeId, type MobileThemeVariables } from "../../lib/mobileTheme";
-import { getMobileTerminalTheme, type TerminalAppearanceScheme } from "../terminal/terminalTheme";
+import { type TerminalAppearanceScheme } from "../terminal/terminalTheme";
 import { computeWordAltDiffRanges } from "./reviewWordDiffs";
 import {
   getReviewFilePreviewState,
@@ -232,8 +233,7 @@ export function createNativeReviewDiffTheme(
   themeId: MobileThemeId,
   appTheme: MobileThemeVariables,
 ): NativeReviewDiffTheme {
-  const terminalTheme = getMobileTerminalTheme(themeId, scheme);
-  const [, terminalRed] = terminalTheme.palette;
+  const { roles, addBackground, deleteBackground } = themeCodePalette(themeId, scheme);
   // Swift and Android disagree on alpha-byte order; flatten to shared opaque #RRGGBB.
   const screen = opaqueNativeHexColor(
     appTheme["--color-screen"],
@@ -241,26 +241,6 @@ export function createNativeReviewDiffTheme(
   );
   const background = opaqueNativeHexColor(appTheme["--color-md-code-bg"], screen);
   const nativeColor = (color: string) => opaqueNativeHexColor(color, background);
-
-  if (scheme === "dark") {
-    return {
-      background,
-      text: nativeColor(appTheme["--color-md-code-text"]),
-      mutedText: nativeColor(appTheme["--color-foreground-muted"]),
-      headerBackground: background,
-      border: nativeColor(appTheme["--color-border"]),
-      hunkBackground: nativeColor(appTheme["--color-subtle-strong"]),
-      hunkText: nativeColor(appTheme["--color-foreground"]),
-      addBackground: "#0d2f28",
-      deleteBackground: "#391415",
-      addBar: "#00cab1",
-      deleteBar: terminalRed ?? "#ff2e3f",
-      addText: "#5ECC71",
-      deleteText: "#FF6762",
-      warningText: nativeColor(appTheme["--color-warning-foreground"]),
-      warningBackground: nativeColor(appTheme["--color-warning"]),
-    };
-  }
 
   return {
     background,
@@ -270,12 +250,12 @@ export function createNativeReviewDiffTheme(
     border: nativeColor(appTheme["--color-border"]),
     hunkBackground: nativeColor(appTheme["--color-subtle-strong"]),
     hunkText: nativeColor(appTheme["--color-foreground"]),
-    addBackground: "#e5f8f5",
-    deleteBackground: "#ffe6e7",
-    addBar: "#00cab1",
-    deleteBar: terminalRed ?? "#ff2e3f",
-    addText: "#199F43",
-    deleteText: "#D52C36",
+    addBackground,
+    deleteBackground,
+    addBar: roles.added,
+    deleteBar: roles.removed,
+    addText: roles.added,
+    deleteText: roles.removed,
     warningText: nativeColor(appTheme["--color-warning-foreground"]),
     warningBackground: nativeColor(appTheme["--color-warning"]),
   };

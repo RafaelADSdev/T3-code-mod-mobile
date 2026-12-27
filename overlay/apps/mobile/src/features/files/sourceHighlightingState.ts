@@ -1,3 +1,4 @@
+import type { MobileThemeId } from "../../lib/mobileTheme";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
@@ -12,6 +13,7 @@ export interface SourceHighlightInput {
   readonly path: string;
   readonly contents: string;
   readonly theme: HighlightScheme;
+  readonly themeId?: MobileThemeId;
 }
 
 class SourceHighlightCacheKey extends Data.Class<SourceHighlightInput> {}
@@ -31,6 +33,7 @@ const sourceHighlightFamily = Atom.family((request: SourceHighlightCacheKey) =>
           request.contents,
           resolveHighlightLanguage({ path: request.path }),
           request.theme,
+          request.themeId,
         ),
       catch: (cause) => new SourceHighlightError({ cause }),
     }),

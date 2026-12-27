@@ -1,3 +1,4 @@
+import type { MobileThemeId } from "../../lib/mobileTheme";
 import { tokenizeCode, type HighlightScheme, type TokenizedCode } from "../../lib/highlights";
 import type { NativeReviewDiffFile, NativeReviewDiffSource } from "./nativeReviewDiffTypes";
 import type { NativeReviewDiffRow, NativeReviewDiffToken } from "./nativeReviewDiffSurface";
@@ -13,6 +14,7 @@ export interface HighlightNativeReviewDiffVisibleRowsInput {
   readonly rows: ReadonlyArray<NativeReviewDiffRow>;
   readonly files: ReadonlyArray<NativeReviewDiffFile>;
   readonly scheme: HighlightScheme;
+  readonly themeId?: MobileThemeId;
   readonly firstRowIndex: number;
   readonly lastRowIndex: number;
   readonly overscanRows?: number;
@@ -361,7 +363,8 @@ export async function highlightNativeReviewDiffVisibleRows(
       for (let index = firstSelected; index <= lastSelected; index += 1) {
         const row = segment.rows[index]!;
         if (rowIds.has(row.id) && displaySide(row) === segment.side) {
-          out[row.id] = tokens.highlightLine(index, input.scheme) ?? makePlainTokenFallback(row);
+          out[row.id] =
+            tokens.highlightLine(index, input.scheme, input.themeId) ?? makePlainTokenFallback(row);
         }
       }
     }
@@ -458,7 +461,8 @@ export async function highlightNativeReviewDiffVisibleRows(
       for (const { row, lineIndex } of matchingRows) {
         selectedRowIds.delete(row.id);
         fileTokens[row.id] = tokensByRowId[row.id] =
-          tokens.highlightLine(lineIndex, input.scheme) ?? makePlainTokenFallback(row);
+          tokens.highlightLine(lineIndex, input.scheme, input.themeId) ??
+          makePlainTokenFallback(row);
       }
     }
     emitChunk(fileTokens, []);

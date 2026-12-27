@@ -5,12 +5,7 @@ import {
   type MobileMonoFontId,
 } from "./fontFamilies";
 import { BUILT_IN_THEME_IDS, type BuiltInThemeId } from "@t3tools/shared/themePalettes";
-import {
-  DEFAULT_MOBILE_THEME_ID,
-  type MobileThemeAppearance,
-  type MobileThemeId,
-  type MobileThemeMode,
-} from "./mobileTheme";
+import { type MobileThemeAppearance, type MobileThemeMode } from "./mobileTheme";
 
 export type MobileUniwindThemeName =
   | MobileThemeAppearance
@@ -45,14 +40,7 @@ const UNIWIND_THEME_NAMES: ReadonlyArray<"light" | "dark" | MobileUniwindThemeNa
   ]),
 ];
 
-export function getMobileUniwindThemeName(
-  themeId: MobileThemeId,
-  appearance: MobileThemeAppearance,
-): MobileUniwindThemeName {
-  return themeId === DEFAULT_MOBILE_THEME_ID || themeId === "material-you"
-    ? appearance
-    : `${themeId}-${appearance}`;
-}
+export { getMobileUniwindThemeName } from "./mobileTheme";
 
 export function createMobileThemeRuntimeOperations(
   previous: MobileThemeRuntimeState | null,

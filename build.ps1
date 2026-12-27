@@ -11,7 +11,7 @@ if (!(Test-Path (Join-Path $mobile 'assets/rafa/icon.png'))) { throw 'Run prepar
 if (Test-Path (Join-Path $mobile 'android')) { throw 'Use a fresh source directory for a new prebuild.' }
 $env:RAFA_CXX_DIR = Join-Path ([IO.Path]::GetPathRoot($sourcePath)) ("rc-" + [guid]::NewGuid().ToString('N').Substring(0,6))
 $env:APP_VARIANT = 'preview'
-$env:T3CODE_MOBILE_VERSION = '1.2.0'
+$env:T3CODE_MOBILE_VERSION = '1.3.0'
 $env:T3CODE_MOBILE_UPDATES_ENABLED = '0'
 $env:CI = '1'
 $env:EXPO_NO_TELEMETRY = '1'

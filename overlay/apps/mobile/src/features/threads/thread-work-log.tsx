@@ -1,3 +1,4 @@
+import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
 import { ProviderIcon } from "../../components/ProviderIcon";
 import { Button } from "../../components/ui/Button";
 import { ProposedPlanCard } from "./ProposedPlanCard";
@@ -1075,10 +1076,11 @@ export function CommandCodeText({
   readonly command: string;
   readonly theme: "light" | "dark";
 }) {
+  const { themeId } = useAppearancePreferences();
   const code = withVisibleControlCharacters(command.trim());
   const lines = useMemo(
-    () => highlightCommand(code, commandHighlightLanguage(code), theme),
-    [code, theme],
+    () => highlightCommand(code, commandHighlightLanguage(code), theme, themeId),
+    [code, theme, themeId],
   );
   return <HighlightedCodeText code={code} lines={lines} {...textProps} />;
 }

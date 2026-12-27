@@ -6,6 +6,7 @@ import {
   resolveMarkdownFontSizes,
   resolveMobileCodeSurface,
 } from "../../../../lib/appearancePreferences";
+import { themeCodePalette } from "../../../../lib/themeCodeColors";
 import { getMobileTerminalTheme } from "../../../terminal/terminalTheme";
 import { useAppearancePreferences } from "../AppearancePreferencesProvider";
 
@@ -49,7 +50,7 @@ export function TerminalAppearancePreview(props: { readonly fontSize: number }) 
   ];
 
   return (
-    <View className="p-4">
+    <View className="p-4" style={{ backgroundColor: theme.background }}>
       <Text style={span(theme.foreground)}>
         <Text style={span(theme.palette[2])}>→ </Text>
         <Text style={span(theme.palette[6])}>t3code </Text>
@@ -128,11 +129,15 @@ export function CodeAppearancePreview(props: {
   readonly wordBreak: boolean;
 }) {
   const surface = resolveMobileCodeSurface(props.fontSize);
-  const { monoFontFamily } = useAppearancePreferences();
+  const { monoFontFamily, themeId, themeAppearance, themeVariables } = useAppearancePreferences();
+  const keyword =
+    themeId === "material-you"
+      ? themeVariables["--color-md-link"]
+      : themeCodePalette(themeId, themeAppearance).roles.keyword;
 
   const lineNumber = (line: CodePreviewLine, index: number) => (
     <Text
-      className="text-right text-icon-subtle"
+      className="text-right text-foreground-muted"
       key={line.id}
       style={{
         fontFamily: monoFontFamily,
@@ -159,8 +164,8 @@ export function CodeAppearancePreview(props: {
       {line.tokens.map((token) => (
         <Text
           key={token.text}
-          className={token.keyword ? "text-md-link" : undefined}
           style={{
+            color: token.keyword ? keyword : themeVariables["--color-md-code-text"],
             fontFamily: monoFontFamily,
             fontSize: surface.fontSize,
             lineHeight: surface.rowHeight,
@@ -174,7 +179,7 @@ export function CodeAppearancePreview(props: {
 
   if (props.wordBreak) {
     return (
-      <View className="p-4">
+      <View className="bg-md-code-bg p-4">
         {CODE_PREVIEW_LINES.map((line, index) => (
           <View className="flex-row" key={line.id}>
             {lineNumber(line, index)}
@@ -186,7 +191,7 @@ export function CodeAppearancePreview(props: {
   }
 
   return (
-    <View className="flex-row p-4">
+    <View className="flex-row bg-md-code-bg p-4">
       <View>{CODE_PREVIEW_LINES.map((line, index) => lineNumber(line, index))}</View>
       <ScrollView
         horizontal

@@ -61,8 +61,17 @@ export function useNativeReviewDiffBridge(input: {
         diff,
         fileCount: data.files.length,
         rowCount: data.rows.length,
-      })}:${surfaceGeneration}`,
-    [data.files.length, data.rows.length, diff, scheme, sectionId, surfaceGeneration, threadKey],
+      })}:${themeId}:${surfaceGeneration}`,
+    [
+      data.files.length,
+      data.rows.length,
+      diff,
+      scheme,
+      sectionId,
+      surfaceGeneration,
+      themeId,
+      threadKey,
+    ],
   );
   const { acknowledgeTokenPatch, rejectTokenPatch, tokensPatchJson, updateVisibleRange } =
     useNativeReviewDiffHighlighting({
@@ -70,6 +79,7 @@ export function useNativeReviewDiffBridge(input: {
       rows: data.rows,
       collapsedFileIds: collapsedFileIdsSet,
       scheme,
+      themeId,
       resetKey: tokensResetKey,
       enabled: canHighlight,
     });

@@ -48,3 +48,14 @@ it("normalizes only requested lines from full-source records, including CRLF and
   expect(source.highlightLine(2, "dark")?.[0]?.color).toBe("#737373");
   expect(source.highlightLine(100, "dark")).toBeUndefined();
 });
+
+it("recolors retained native records when the palette changes within one scheme", () => {
+  const text = 'const city = "São Paulo";';
+  const parsed = tokenizeCode(text, "typescript");
+  const first = parsed.highlightLine(0, "dark", "oc-dracula");
+  const second = parsed.highlightLine(0, "dark", "rafa-arpoador");
+  expect(first?.map((token) => token.content).join("")).toBe(text);
+  expect(second?.map((token) => token.content).join("")).toBe(text);
+  expect(first?.map((token) => token.color)).not.toEqual(second?.map((token) => token.color));
+  expect(parsed.highlightLine(0, "dark", "oc-dracula")).toEqual(first);
+});

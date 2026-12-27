@@ -162,7 +162,7 @@ const HighlightedSourceLine = function HighlightedSourceLine(props: {
 };
 
 function useSourceFileModel(props: SourceFileSurfaceProps) {
-  const { themeAppearance: theme } = useAppearancePreferences();
+  const { themeAppearance: theme, themeId } = useAppearancePreferences();
   const document = prepareSourceFileDocument(props.contents);
   const { contents: normalizedContents, lines, rowsJson } = document;
   const targetIndex =
@@ -173,6 +173,7 @@ function useSourceFileModel(props: SourceFileSurfaceProps) {
     path: props.path,
     contents: normalizedContents,
     theme,
+    themeId,
   });
   const highlightResult = useAtomValue(highlightAtom);
   const tokens = AsyncResult.isSuccess(highlightResult) ? highlightResult.value : null;
