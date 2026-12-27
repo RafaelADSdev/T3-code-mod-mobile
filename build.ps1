@@ -11,10 +11,15 @@ if (!(Test-Path (Join-Path $mobile 'assets/rafa/icon.png'))) { throw 'Run prepar
 if (Test-Path (Join-Path $mobile 'android')) { throw 'Use a fresh source directory for a new prebuild.' }
 $env:RAFA_CXX_DIR = Join-Path ([IO.Path]::GetPathRoot($sourcePath)) ("rc-" + [guid]::NewGuid().ToString('N').Substring(0,6))
 $env:APP_VARIANT = 'preview'
-$env:T3CODE_MOBILE_VERSION = '1.0.0'
+$env:T3CODE_MOBILE_VERSION = '1.1.0'
 $env:T3CODE_MOBILE_UPDATES_ENABLED = '0'
 $env:CI = '1'
 $env:EXPO_NO_TELEMETRY = '1'
+foreach ($name in 'T3CODE_CLERK_PUBLISHABLE_KEY','T3CODE_CLERK_JWT_TEMPLATE','T3CODE_RELAY_URL') {
+    $entry = Get-Content (Join-Path $sourcePath '.env.example') | Where-Object { $_.StartsWith("$name=") }
+    if (@($entry).Count -ne 1 -or !$entry.Substring($name.Length + 1)) { throw "Missing public setting: $name" }
+    [Environment]::SetEnvironmentVariable($name, $entry.Substring($name.Length + 1), 'Process')
+}
 Push-Location $sourcePath
 try {
     Invoke-BuildStep 'pnpm.cmd' @('install','--frozen-lockfile','--prod=false')

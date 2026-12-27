@@ -48,6 +48,7 @@ it("isolates the mod from the official package, hosted links and updates", async
   const config = await loadConfig("preview");
   expect(config.name).toBe("Rafa Code");
   expect(config.android?.package).toBe("dev.rafaelads.rafacode");
+  expect(config.android?.versionCode).toBe(2);
   expect(config.scheme).toBe("rafacode");
   expect(config.android?.intentFilters).toEqual([]);
   expect(config.updates?.enabled).toBe(false);

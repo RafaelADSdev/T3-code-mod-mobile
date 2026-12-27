@@ -26,12 +26,16 @@ Prévias renderizadas com React Native Web e dados de exemplo. [Ver ajustes](./d
 
 1. No Android ARM64, baixe o arquivo `Rafa-Code-arm64-v8a.apk` em **Releases → Assets**. O arquivo “Source code” contém o código do mod.
 2. Abra o APK pelo gerenciador de arquivos. Se o Android pedir, autorize essa origem para a instalação e remova a permissão depois.
-3. Abra **Rafa Code**. Em **Configurações → Ambientes**, adicione um ambiente usando o QR de pareamento do T3 no computador ou cole um link de pareamento válido.
-4. Escolha um projeto e toque no lápis para iniciar uma sessão.
+3. Abra **Rafa Code** e entre em **Configurações → Conta T3** com a mesma conta vinculada ao computador. Se a tela de boas-vindas oferecer o login, você já pode entrar por ali.
+4. Abra **Ambientes**, selecione seu computador e escolha um projeto. Toque no lápis para iniciar uma sessão.
 
-O pacote `dev.rafaelads.rafacode` pode coexistir com o aplicativo oficial. As contas, conexões e preferências ficam separadas. É preciso parear de novo.
+### Usar fora de casa com T3 Connect
 
-Esta versão usa **conexão direta**. O servidor do computador precisa estar ligado e acessível pelo celular. Fora de casa, use uma conexão privada que já dê acesso ao computador. A distribuição não inclui as configurações do login e do relay em nuvem da T3. Para atualizar, instale uma versão mais recente deste mesmo repositório sobre a anterior.
+A versão 1.1.0 inclui a configuração pública de login e do relay do **T3 Connect**. O computador precisa estar ligado, conectado à internet e com o T3 em execução. No computador, confira **Settings → Sharing & access → T3 Connect**. Se o host exigir aprovação de novos dispositivos, autorize o celular em um dispositivo já vinculado. [Guia do T3 Connect](https://github.com/pingdotgg/t3code/blob/3ba10f40a5de3506f5f72996027c193ab01dee78/docs/user/remote-access.md)
+
+O login usa os serviços do T3 e do Clerk. A disponibilidade dos métodos de autenticação depende do provedor e pode variar no pacote independente. O login de ponta a ponta em Android ainda precisa de validação. Para usar uma conexão direta, adicione um ambiente por QR ou link de pareamento em uma rede que alcance o computador.
+
+O Rafa Code pode coexistir com o aplicativo oficial. Cada um mantém sua própria sessão. Se você já instalou o Rafa Code 1.0.0, instale a atualização por cima, sem desinstalar.
 
 ## Código e compilação
 
@@ -46,7 +50,7 @@ node prepare.mjs D:\rc
 .\build.ps1 -Source D:\rc
 ```
 
-O script usa a variante `preview`, gera o projeto Android pelo Expo e executa `assembleRelease` para ARM64. [windows.gradle](./windows.gradle) encurta os caminhos temporários do CMake. O resultado fica em `D:\rc\apps\mobile\android\app\build\outputs\apk\release\app-release.apk`.
+O script lê apenas os identificadores públicos de login e relay do arquivo `.env.example` da revisão original. Não é preciso incluir credenciais pessoais. Ele usa a variante `preview`, gera o projeto Android pelo Expo e executa `assembleRelease` para ARM64. [windows.gradle](./windows.gradle) encurta os caminhos temporários do CMake. O resultado fica em `D:\rc\apps\mobile\android\app\build\outputs\apk\release\app-release.apk`.
 
 A compilação local usa a assinatura de teste gerada pelo Expo. As releases deste repositório são assinadas separadamente. O Android exige a mesma chave para atualizar um pacote instalado, então uma compilação local com outra chave não substitui a release.
 
